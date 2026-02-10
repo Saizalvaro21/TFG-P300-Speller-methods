@@ -1,0 +1,47 @@
+# --- Datos (no se publican; derivados del dataset bigP3BCI de PhysioNet) ---
+Data/
+bigP3BCI-data/
+*.npz
+*.joblib
+
+# --- Secretos / entorno ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- Auxiliares de LaTeX (regenerables al compilar la memoria) ---
+*.aux
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lo[aeflt]
+*.log
+*.out
+*.toc
+*.xdy
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.mw
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# --- Editores / herramientas ---
+.claude/
+.vscode/
+.DS_Store
