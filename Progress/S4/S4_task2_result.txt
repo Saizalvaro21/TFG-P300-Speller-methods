@@ -1,0 +1,71 @@
+Processing A_01
+LDA - CV: 0.7825, Test AUC: 0.7992, Threshold: 0.1233
+LR  - CV: 0.7822, Test AUC: 0.8006, Threshold: 0.6027
+
+Processing A_02
+LDA - CV: 0.8607, Test AUC: 0.8708, Threshold: 0.0913
+LR  - CV: 0.8565, Test AUC: 0.8666, Threshold: 0.5006
+
+Processing A_03
+LDA - CV: 0.7624, Test AUC: 0.7344, Threshold: 0.0893
+LR  - CV: 0.7591, Test AUC: 0.7341, Threshold: 0.5166
+
+Processing A_04
+LDA - CV: 0.7961, Test AUC: 0.7966, Threshold: 0.0538
+LR  - CV: 0.7932, Test AUC: 0.7901, Threshold: 0.3526
+
+Processing A_05
+LDA - CV: 0.7561, Test AUC: 0.7415, Threshold: 0.0996
+LR  - CV: 0.7613, Test AUC: 0.7330, Threshold: 0.5427
+
+Processing A_06
+LDA - CV: 0.9232, Test AUC: 0.9402, Threshold: 0.1662
+LR  - CV: 0.9200, Test AUC: 0.9384, Threshold: 0.6466
+
+Processing A_07
+LDA - CV: 0.7484, Test AUC: 0.7088, Threshold: 0.0903
+LR  - CV: 0.7435, Test AUC: 0.7035, Threshold: 0.4888        
+
+Processing A_08
+File not found: inputs\SE001_timewin64\A_08_test_features.npz
+
+Processing A_09
+LDA - CV: 0.7058, Test AUC: 0.6816, Threshold: 0.1093
+LR  - CV: 0.7106, Test AUC: 0.6887, Threshold: 0.5709
+
+Processing A_10
+File not found: inputs\SE001_timewin64\A_10_test_features.npz
+
+Processing A_11
+File not found: inputs\SE001_timewin64\A_11_test_features.npz
+
+Processing A_12
+File not found: inputs\SE001_timewin64\A_12_test_features.npz
+
+Processing A_13
+File not found: inputs\SE001_timewin64\A_13_test_features.npz
+
+Processing A_14
+LDA - CV: 0.7015, Test AUC: 0.7164, Threshold: 0.1162
+LR  - CV: 0.6932, Test AUC: 0.7132, Threshold: 0.5165
+
+Processing A_15
+LDA - CV: 0.8079, Test AUC: 0.7892, Threshold: 0.0813
+LR  - CV: 0.8023, Test AUC: 0.7846, Threshold: 0.5245
+
+Processing A_16
+LDA - CV: 0.6169, Test AUC: 0.5970, Threshold: 0.0783
+LR  - CV: 0.6224, Test AUC: 0.6088, Threshold: 0.4821
+
+Processing A_17
+LDA - CV: 0.7150, Test AUC: 0.6985, Threshold: 0.0848
+LR  - CV: 0.7086, Test AUC: 0.6931, Threshold: 0.4723
+
+Processing A_18
+File not found: inputs\SE001_timewin64\A_18_test_features.npz
+
+Processing A_19
+LDA - CV: 0.7846, Test AUC: 0.7994, Threshold: 0.0903
+LR  - CV: 0.7807, Test AUC: 0.8038, Threshold: 0.6176
+
+Results saved to outputs\classification_results\results.csv
