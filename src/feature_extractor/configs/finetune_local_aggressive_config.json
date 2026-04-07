@@ -1,0 +1,42 @@
+{
+  "global": {
+    "learning_rate": 5e-4,
+    "weight_decay": 1e-4,
+    "max_epochs": 50,
+    "batch_size": 128,
+    "val_split": 0.1,
+    "early_stopping_patience": 10,
+    "early_stopping_min_delta": 1e-5,
+    "scheduler": "cosine",
+    "scheduler_T_max": 50,
+    "min_lr": 1e-6,
+    "checkpoint_every": 5,
+    "log_every_n_batches": 50,
+    "gradient_accumulation_steps": 2,
+    "num_workers": 2,
+    "pin_memory": true,
+    "use_class_weights": true,
+    "use_weighted_sampler": true
+  },
+  "subject": {
+    "learning_rate": 1e-3,
+    "weight_decay": 5e-5,
+    "max_epochs": 40,
+    "batch_size": 32,
+    "val_split": 0.15,
+    "early_stopping_patience": 10,
+    "early_stopping_min_delta": 1e-5,
+    "scheduler_patience": 2,
+    "min_lr": 1e-5,
+    "use_class_weights": true,
+    "use_weighted_sampler": true
+  },
+  "model": {
+    "pretrained_model": "EEGNetv4_Lee2019_MI",
+    "F1": 8,
+    "D": 2,
+    "F2": 16,
+    "kernel_length": 64,
+    "drop_prob": 0.25
+  }
+}
