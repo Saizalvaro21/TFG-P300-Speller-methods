@@ -1,0 +1,2546 @@
+
+============================================================
+  StudyA
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7603
+       eegnet: 0.7819
+        xdawn: 0.9578
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8390
+                       RC: 0.8502
+                       RD: 0.8042
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6440
+       knn: 0.6155
+       lda: 0.8239
+        lr: 0.8105
+       svc: 0.7594
+
+  4) Classifier Wins:
+       lda: 119
+        lr: 17
+       svc: 7
+
+============================================================
+  StudyB
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7481
+       eegnet: 0.7495
+        xdawn: 0.7961
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7721
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5931
+       knn: 0.5763
+       lda: 0.7882
+        lr: 0.7811
+       svc: 0.7281
+
+  4) Classifier Wins:
+       lda: 79
+        lr: 9
+       svc: 2
+
+============================================================
+  StudyC
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7493
+       eegnet: 0.7530
+        xdawn: 0.7533
+
+  2) Mean Task AUC (test_auc):
+                  general: 0.7518
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5706
+       knn: 0.5549
+       lda: 0.8032
+        lr: 0.7854
+       svc: 0.6818
+
+  4) Classifier Wins:
+       lda: 41
+        lr: 4
+
+============================================================
+  StudyD
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8504
+       eegnet: 0.8414
+        xdawn: 0.9132
+
+  2) Mean Task AUC (test_auc):
+                  general: 0.8683
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6829
+       knn: 0.6537
+       lda: 0.8423
+        lr: 0.8405
+       svc: 0.7970
+
+  4) Classifier Wins:
+       lda: 37
+       svc: 9
+        lr: 4
+        dt: 1
+
+============================================================
+  StudyE
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8157
+       eegnet: 0.8117
+        xdawn: 0.8974
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8565
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6041
+       knn: 0.5825
+       lda: 0.8352
+        lr: 0.8110
+       svc: 0.7527
+
+  4) Classifier Wins:
+       lda: 30
+        lr: 8
+       svc: 2
+
+============================================================
+  StudyF
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7876
+       eegnet: 0.8004
+        xdawn: 0.8876
+
+  2) Mean Task AUC (test_auc):
+                  general: 0.8252
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6604
+       knn: 0.6530
+       lda: 0.8388
+        lr: 0.8233
+       svc: 0.7670
+
+  4) Classifier Wins:
+       lda: 22
+        lr: 8
+
+============================================================
+  StudyG
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8477
+       eegnet: 0.8549
+        xdawn: 0.8653
+
+  2) Mean Task AUC (test_auc):
+                  general: 0.8560
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6126
+       knn: 0.5908
+       lda: 0.8604
+        lr: 0.8432
+       svc: 0.7679
+
+  4) Classifier Wins:
+       lda: 58
+        lr: 2
+
+============================================================
+  StudyH
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7838
+       eegnet: 0.7606
+        xdawn: 0.6846
+
+  2) Mean Task AUC (test_auc):
+                  general: 0.7430
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5819
+       knn: 0.5608
+       lda: 0.7695
+        lr: 0.7644
+       svc: 0.6798
+
+  4) Classifier Wins:
+       lda: 35
+        lr: 10
+       svc: 3
+
+============================================================
+  StudyI
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7616
+       eegnet: 0.7698
+        xdawn: 0.8674
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8145
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5874
+       knn: 0.5568
+       lda: 0.8073
+        lr: 0.8031
+       svc: 0.7252
+
+  4) Classifier Wins:
+       lda: 49
+        lr: 14
+       svc: 2
+
+============================================================
+  StudyJ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7850
+       eegnet: 0.7865
+        xdawn: 0.8340
+
+  2) Mean Task AUC (test_auc):
+                       PB: 0.8090
+                       RC: 0.8350
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6081
+       knn: 0.5675
+       lda: 0.8242
+        lr: 0.8169
+       svc: 0.7438
+
+  4) Classifier Wins:
+       lda: 21
+        lr: 7
+
+============================================================
+  StudyK
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7870
+       eegnet: 0.7531
+        xdawn: 0.9485
+
+  2) Mean Task AUC (test_auc):
+                       AD: 0.8554
+                       CB: 0.8263
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6543
+       knn: 0.6314
+       lda: 0.8291
+        lr: 0.8180
+       svc: 0.7576
+
+  4) Classifier Wins:
+       lda: 27
+        lr: 7
+       svc: 1
+
+============================================================
+  StudyL
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7567
+       eegnet: 0.7933
+        xdawn: 0.9337
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8045
+                    CBCol: 0.8270
+                       RC: 0.8079
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6413
+       knn: 0.6077
+       lda: 0.8196
+        lr: 0.8039
+       svc: 0.7602
+
+  4) Classifier Wins:
+       lda: 81
+        lr: 14
+       svc: 3
+        dt: 1
+
+============================================================
+  StudyN
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7831
+       eegnet: 0.8037
+        xdawn: 0.8950
+
+  2) Mean Task AUC (test_auc):
+                      Dry: 0.7559
+                      Wet: 0.8679
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6619
+       knn: 0.6362
+       lda: 0.8373
+        lr: 0.8164
+       svc: 0.7767
+
+  4) Classifier Wins:
+       lda: 36
+        lr: 17
+        dt: 2
+       svc: 1
+
+============================================================
+  StudyO
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8455
+       eegnet: 0.8920
+        xdawn: 0.9228
+
+  2) Mean Task AUC (test_auc):
+                      CBP: 0.8745
+                      SUP: 0.9090
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6366
+       knn: 0.5826
+       lda: 0.8869
+        lr: 0.8736
+       svc: 0.8177
+
+  4) Classifier Wins:
+       lda: 109
+        lr: 8
+       svc: 2
+
+============================================================
+  StudyQ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7976
+       eegnet: 0.8262
+        xdawn: 0.9700
+
+  2) Mean Task AUC (test_auc):
+     ColorIntensification: 0.8822
+            Grey-to-Color: 0.8979
+            Grey-to-White: 0.8698
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.7031
+       knn: 0.6728
+       lda: 0.8641
+        lr: 0.8519
+       svc: 0.8122
+
+  4) Classifier Wins:
+       lda: 272
+        lr: 45
+       svc: 7
+
+============================================================
+  StudyR
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8445
+       eegnet: 0.8993
+        xdawn: 0.9138
+
+  2) Mean Task AUC (test_auc):
+          CrystalizeLarge: 0.8907
+          CrystalizeSmall: 0.8808
+            EinsteinLarge: 0.8723
+            EinsteinSmall: 0.8916
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6524
+       knn: 0.6272
+       lda: 0.8860
+        lr: 0.8809
+       svc: 0.8208
+
+  4) Classifier Wins:
+       lda: 158
+        lr: 53
+       svc: 9
+
+============================================================
+  StudyS1
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8734
+       eegnet: 0.9273
+        xdawn: 0.8903
+
+  2) Mean Task AUC (test_auc):
+                     Face: 0.8327
+                    House: 0.8815
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6369
+       knn: 0.6113
+       lda: 0.8720
+        lr: 0.8688
+       svc: 0.7978
+
+  4) Classifier Wins:
+       lda: 48
+        lr: 18
+       svc: 3
+        dt: 1
+
+============================================================
+  StudyS2
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8494
+       eegnet: 0.9010
+        xdawn: 0.9111
+
+  2) Mean Task AUC (test_auc):
+                    House: 0.8373
+                     Tool: 0.8851
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6336
+       knn: 0.5986
+       lda: 0.8765
+        lr: 0.8710
+       svc: 0.7948
+
+  4) Classifier Wins:
+       lda: 130
+        lr: 30
+       svc: 7
+        dt: 1
+
+
+============================================================
+  StudyA
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7603
+       eegnet: 0.7819
+        xdawn: 0.9578
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8390
+                       RC: 0.8286
+                       RD: 0.8042
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6296
+       knn: 0.6034
+       lda: 0.8162
+        lr: 0.8032
+       svc: 0.7459
+
+  4) Classifier Wins:
+       lda: 97
+        lr: 13
+       svc: 7
+
+============================================================
+  StudyB
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7481
+       eegnet: 0.7495
+        xdawn: 0.7961
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7847
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6098
+       knn: 0.5955
+       lda: 0.8033
+        lr: 0.7958
+       svc: 0.7428
+
+  4) Classifier Wins:
+       lda: 48
+        lr: 5
+       svc: 1
+
+============================================================
+  StudyC
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7493
+       eegnet: 0.7530
+        xdawn: 0.7533
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7518
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5706
+       knn: 0.5549
+       lda: 0.8032
+        lr: 0.7854
+       svc: 0.6818
+
+  4) Classifier Wins:
+       lda: 41
+        lr: 4
+
+============================================================
+  StudyD
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8504
+       eegnet: 0.8414
+        xdawn: 0.9132
+
+  2) Mean Task AUC (test_auc):
+                       RC: 0.8683
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6829
+       knn: 0.6537
+       lda: 0.8423
+        lr: 0.8405
+       svc: 0.7970
+
+  4) Classifier Wins:
+       lda: 37
+       svc: 9
+        lr: 4
+        dt: 1
+
+============================================================
+  StudyE
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8157
+       eegnet: 0.8277
+        xdawn: 0.8974
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8469
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5956
+       knn: 0.5761
+       lda: 0.8336
+        lr: 0.8110
+       svc: 0.7426
+
+  4) Classifier Wins:
+       lda: 19
+        lr: 4
+       svc: 1
+
+============================================================
+  StudyF
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7876
+       eegnet: 0.8004
+        xdawn: 0.8876
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8252
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6604
+       knn: 0.6530
+       lda: 0.8388
+        lr: 0.8233
+       svc: 0.7670
+
+  4) Classifier Wins:
+       lda: 22
+        lr: 8
+
+============================================================
+  StudyG
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8477
+       eegnet: 0.8549
+        xdawn: 0.8653
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8560
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6126
+       knn: 0.5908
+       lda: 0.8604
+        lr: 0.8432
+       svc: 0.7679
+
+  4) Classifier Wins:
+       lda: 58
+        lr: 2
+
+============================================================
+  StudyH
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7838
+       eegnet: 0.7606
+        xdawn: 0.6846
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7430
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5819
+       knn: 0.5608
+       lda: 0.7695
+        lr: 0.7644
+       svc: 0.6798
+
+  4) Classifier Wins:
+       lda: 35
+        lr: 10
+       svc: 3
+
+============================================================
+  StudyI
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7616
+       eegnet: 0.7698
+        xdawn: 0.8674
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7855
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5798
+       knn: 0.5541
+       lda: 0.7889
+        lr: 0.7835
+       svc: 0.7031
+
+  4) Classifier Wins:
+       lda: 29
+        lr: 9
+       svc: 1
+
+============================================================
+  StudyJ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7850
+       eegnet: 0.7865
+        xdawn: 0.8340
+
+  2) Mean Task AUC (test_auc):
+                       PB: 0.8134
+                       RC: 0.8177
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5872
+       knn: 0.5625
+       lda: 0.8258
+        lr: 0.8173
+       svc: 0.7183
+
+  4) Classifier Wins:
+       lda: 20
+        lr: 4
+
+============================================================
+  StudyK
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7870
+       eegnet: 0.7531
+        xdawn: 0.9485
+
+  2) Mean Task AUC (test_auc):
+                       AD: 0.7969
+                       CB: 0.7906
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6094
+       knn: 0.5851
+       lda: 0.7878
+        lr: 0.7668
+       svc: 0.6880
+
+  4) Classifier Wins:
+       lda: 25
+        lr: 5
+
+============================================================
+  StudyL
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7567
+       eegnet: 0.7933
+        xdawn: 0.9337
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8010
+                    CBCol: 0.8188
+                       RC: 0.7995
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6279
+       knn: 0.6018
+       lda: 0.8098
+        lr: 0.7942
+       svc: 0.7407
+
+  4) Classifier Wins:
+       lda: 82
+        lr: 14
+       svc: 2
+        dt: 1
+
+============================================================
+  StudyN
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7490
+       eegnet: 0.7666
+        xdawn: 0.8928
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8273
+                      Dry: 0.7210
+                      Wet: 0.8602
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6451
+       knn: 0.6227
+       lda: 0.8232
+        lr: 0.8054
+       svc: 0.7553
+
+  4) Classifier Wins:
+       lda: 49
+        lr: 20
+        dt: 2
+       svc: 1
+
+============================================================
+  StudyO
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8455
+       eegnet: 0.8920
+        xdawn: 0.9228
+
+  2) Mean Task AUC (test_auc):
+                      CBP: 0.8732
+                      SUP: 0.8998
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6431
+       knn: 0.5935
+       lda: 0.8838
+        lr: 0.8702
+       svc: 0.8113
+
+  4) Classifier Wins:
+       lda: 96
+        lr: 5
+       svc: 1
+
+============================================================
+  StudyQ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7976
+       eegnet: 0.8262
+        xdawn: 0.9700
+
+  2) Mean Task AUC (test_auc):
+     ColorIntensification: 0.8586
+            Grey-to-Color: 0.8756
+            Grey-to-White: 0.8461
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6762
+       knn: 0.6497
+       lda: 0.8447
+        lr: 0.8339
+       svc: 0.7860
+
+  4) Classifier Wins:
+       lda: 275
+        lr: 45
+       svc: 4
+
+============================================================
+  StudyR
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8498
+       eegnet: 0.9001
+        xdawn: 0.9160
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8859
+          CrystalizeLarge: 0.8966
+          CrystalizeSmall: 0.8853
+            EinsteinLarge: 0.8824
+            EinsteinSmall: 0.8931
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6615
+       knn: 0.6466
+       lda: 0.8881
+        lr: 0.8810
+       svc: 0.8240
+
+  4) Classifier Wins:
+       lda: 229
+        lr: 58
+       svc: 13
+
+============================================================
+  StudyS1
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8708
+       eegnet: 0.9265
+        xdawn: 0.8599
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8970
+                     Face: 0.8622
+                    House: 0.8980
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6405
+       knn: 0.6174
+       lda: 0.8833
+        lr: 0.8763
+       svc: 0.7995
+
+  4) Classifier Wins:
+       lda: 68
+        lr: 18
+       svc: 3
+        dt: 1
+
+============================================================
+  StudyS2
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8591
+       eegnet: 0.8938
+        xdawn: 0.8760
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8871
+                    House: 0.8589
+                     Tool: 0.8828
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6305
+       knn: 0.6015
+       lda: 0.8807
+        lr: 0.8709
+       svc: 0.7897
+
+  4) Classifier Wins:
+       lda: 178
+        lr: 30
+       svc: 7
+        dt: 1
+
+Plots saved to ./Results/new_plots/
+
+============================================================
+  StudyA
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7603
+       eegnet: 0.7819
+        xdawn: 0.9578
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8390
+                       RC: 0.8286
+                       RD: 0.8042
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6296
+       knn: 0.6034
+       lda: 0.8162
+        lr: 0.8032
+       svc: 0.7459
+
+  4) Classifier Wins:
+       lda: 97
+        lr: 13
+       svc: 7
+
+============================================================
+  StudyB
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7481
+       eegnet: 0.7495
+        xdawn: 0.7961
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7847
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6098
+       knn: 0.5955
+       lda: 0.8033
+        lr: 0.7958
+       svc: 0.7428
+
+  4) Classifier Wins:
+       lda: 48
+        lr: 5
+       svc: 1
+
+============================================================
+  StudyC
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7493
+       eegnet: 0.7530
+        xdawn: 0.7533
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7518
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5706
+       knn: 0.5549
+       lda: 0.8032
+        lr: 0.7854
+       svc: 0.6818
+
+  4) Classifier Wins:
+       lda: 41
+        lr: 4
+
+============================================================
+  StudyD
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8504
+       eegnet: 0.8414
+        xdawn: 0.9132
+
+  2) Mean Task AUC (test_auc):
+                       RC: 0.8683
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6829
+       knn: 0.6537
+       lda: 0.8423
+        lr: 0.8405
+       svc: 0.7970
+
+  4) Classifier Wins:
+       lda: 37
+       svc: 9
+        lr: 4
+        dt: 1
+
+============================================================
+  StudyE
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8157
+       eegnet: 0.8277
+        xdawn: 0.8974
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8469
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5956
+       knn: 0.5761
+       lda: 0.8336
+        lr: 0.8110
+       svc: 0.7426
+
+  4) Classifier Wins:
+       lda: 19
+        lr: 4
+       svc: 1
+
+============================================================
+  StudyF
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7876
+       eegnet: 0.8004
+        xdawn: 0.8876
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8252
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6604
+       knn: 0.6530
+       lda: 0.8388
+        lr: 0.8233
+       svc: 0.7670
+
+  4) Classifier Wins:
+       lda: 22
+        lr: 8
+
+============================================================
+  StudyG
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8477
+       eegnet: 0.8549
+        xdawn: 0.8653
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8560
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6126
+       knn: 0.5908
+       lda: 0.8604
+        lr: 0.8432
+       svc: 0.7679
+
+  4) Classifier Wins:
+       lda: 58
+        lr: 2
+
+============================================================
+  StudyH
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7838
+       eegnet: 0.7606
+        xdawn: 0.6846
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7430
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5819
+       knn: 0.5608
+       lda: 0.7695
+        lr: 0.7644
+       svc: 0.6798
+
+  4) Classifier Wins:
+       lda: 35
+        lr: 10
+       svc: 3
+
+============================================================
+  StudyI
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7616
+       eegnet: 0.7698
+        xdawn: 0.8674
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7855
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5798
+       knn: 0.5541
+       lda: 0.7889
+        lr: 0.7835
+       svc: 0.7031
+
+  4) Classifier Wins:
+       lda: 29
+        lr: 9
+       svc: 1
+
+============================================================
+  StudyJ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7850
+       eegnet: 0.7865
+        xdawn: 0.8340
+
+  2) Mean Task AUC (test_auc):
+                       PB: 0.8134
+                       RC: 0.8177
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5872
+       knn: 0.5625
+       lda: 0.8258
+        lr: 0.8173
+       svc: 0.7183
+
+  4) Classifier Wins:
+       lda: 20
+        lr: 4
+
+============================================================
+  StudyK
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7870
+       eegnet: 0.7531
+        xdawn: 0.9485
+
+  2) Mean Task AUC (test_auc):
+                       AD: 0.7969
+                       CB: 0.7906
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6094
+       knn: 0.5851
+       lda: 0.7878
+        lr: 0.7668
+       svc: 0.6880
+
+  4) Classifier Wins:
+       lda: 25
+        lr: 5
+
+============================================================
+  StudyL
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7567
+       eegnet: 0.7933
+        xdawn: 0.9337
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8099
+                       RC: 0.7995
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6279
+       knn: 0.6018
+       lda: 0.8098
+        lr: 0.7942
+       svc: 0.7407
+
+  4) Classifier Wins:
+       lda: 82
+        lr: 14
+       svc: 2
+        dt: 1
+
+============================================================
+  StudyN
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7490
+       eegnet: 0.7666
+        xdawn: 0.8928
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8273
+                      Dry: 0.7210
+                      Wet: 0.8602
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6451
+       knn: 0.6227
+       lda: 0.8232
+        lr: 0.8054
+       svc: 0.7553
+
+  4) Classifier Wins:
+       lda: 49
+        lr: 20
+        dt: 2
+       svc: 1
+
+============================================================
+  StudyO
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8455
+       eegnet: 0.8920
+        xdawn: 0.9228
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8732
+                      SUP: 0.8998
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6431
+       knn: 0.5935
+       lda: 0.8838
+        lr: 0.8702
+       svc: 0.8113
+
+  4) Classifier Wins:
+       lda: 96
+        lr: 5
+       svc: 1
+
+============================================================
+  StudyQ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7976
+       eegnet: 0.8262
+        xdawn: 0.9700
+
+  2) Mean Task AUC (test_auc):
+     ColorIntensification: 0.8586
+            Grey-to-Color: 0.8756
+            Grey-to-White: 0.8461
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6762
+       knn: 0.6497
+       lda: 0.8447
+        lr: 0.8339
+       svc: 0.7860
+
+  4) Classifier Wins:
+       lda: 275
+        lr: 45
+       svc: 4
+
+============================================================
+  StudyR
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8498
+       eegnet: 0.9001
+        xdawn: 0.9160
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8859
+          CrystalizeLarge: 0.8966
+          CrystalizeSmall: 0.8853
+            EinsteinLarge: 0.8824
+            EinsteinSmall: 0.8931
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6615
+       knn: 0.6466
+       lda: 0.8881
+        lr: 0.8810
+       svc: 0.8240
+
+  4) Classifier Wins:
+       lda: 229
+        lr: 58
+       svc: 13
+
+============================================================
+  StudyS1
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8708
+       eegnet: 0.9265
+        xdawn: 0.8599
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8970
+                     Face: 0.8622
+                    House: 0.8980
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6405
+       knn: 0.6174
+       lda: 0.8833
+        lr: 0.8763
+       svc: 0.7995
+
+  4) Classifier Wins:
+       lda: 68
+        lr: 18
+       svc: 3
+        dt: 1
+
+============================================================
+  StudyS2
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8591
+       eegnet: 0.8938
+        xdawn: 0.8760
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8871
+                    House: 0.8589
+                     Tool: 0.8828
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6305
+       knn: 0.6015
+       lda: 0.8807
+        lr: 0.8709
+       svc: 0.7897
+
+  4) Classifier Wins:
+       lda: 178
+        lr: 30
+       svc: 7
+        dt: 1
+
+Plots saved to ./Results/new_plots/
+
+============================================================
+  StudyA
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7603
+       eegnet: 0.7819
+        xdawn: 0.9578
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8390
+                       RC: 0.8286
+                       RD: 0.8042
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6296
+       knn: 0.6034
+       lda: 0.8162
+        lr: 0.8032
+       svc: 0.7459
+
+  4) Classifier Wins:
+       lda: 97
+        lr: 13
+       svc: 7
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.4021
+                       RC: 0.2742
+                       RD: 0.2144
+     By extractor:
+        64win: 0.1816
+       eegnet: 0.1824
+        xdawn: 0.5268
+
+============================================================
+  StudyB
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7481
+       eegnet: 0.7495
+        xdawn: 0.7961
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7847
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6098
+       knn: 0.5955
+       lda: 0.8033
+        lr: 0.7958
+       svc: 0.7428
+
+  4) Classifier Wins:
+       lda: 48
+        lr: 5
+       svc: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.2202
+     By extractor:
+        64win: 0.1776
+       eegnet: 0.2591
+        xdawn: 0.2238
+
+============================================================
+  StudyC
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7493
+       eegnet: 0.7530
+        xdawn: 0.7533
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7518
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5706
+       knn: 0.5549
+       lda: 0.8032
+        lr: 0.7854
+       svc: 0.6818
+
+  4) Classifier Wins:
+       lda: 41
+        lr: 4
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.1720
+     By extractor:
+        64win: 0.2068
+       eegnet: 0.1987
+        xdawn: 0.1106
+
+============================================================
+  StudyD
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8504
+       eegnet: 0.8414
+        xdawn: 0.9132
+
+  2) Mean Task AUC (test_auc):
+                       RC: 0.8683
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6829
+       knn: 0.6537
+       lda: 0.8423
+        lr: 0.8405
+       svc: 0.7970
+
+  4) Classifier Wins:
+       lda: 37
+       svc: 9
+        lr: 4
+        dt: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       RC: 0.3476
+     By extractor:
+        64win: 0.2668
+       eegnet: 0.2616
+        xdawn: 0.5144
+
+============================================================
+  StudyE
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8157
+       eegnet: 0.8277
+        xdawn: 0.8974
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8469
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5956
+       knn: 0.5761
+       lda: 0.8336
+        lr: 0.8110
+       svc: 0.7426
+
+  4) Classifier Wins:
+       lda: 19
+        lr: 4
+       svc: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.3234
+     By extractor:
+        64win: 0.2418
+       eegnet: 0.3698
+        xdawn: 0.3587
+
+============================================================
+  StudyF
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7876
+       eegnet: 0.8004
+        xdawn: 0.8876
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8252
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6604
+       knn: 0.6530
+       lda: 0.8388
+        lr: 0.8233
+       svc: 0.7670
+
+  4) Classifier Wins:
+       lda: 22
+        lr: 8
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.2767
+     By extractor:
+        64win: 0.2116
+       eegnet: 0.2714
+        xdawn: 0.3469
+
+============================================================
+  StudyG
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8477
+       eegnet: 0.8549
+        xdawn: 0.8653
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8560
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6126
+       knn: 0.5908
+       lda: 0.8604
+        lr: 0.8432
+       svc: 0.7679
+
+  4) Classifier Wins:
+       lda: 58
+        lr: 2
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.3264
+     By extractor:
+        64win: 0.2878
+       eegnet: 0.3259
+        xdawn: 0.3655
+
+============================================================
+  StudyH
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7838
+       eegnet: 0.7606
+        xdawn: 0.6846
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7430
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5819
+       knn: 0.5608
+       lda: 0.7695
+        lr: 0.7644
+       svc: 0.6798
+
+  4) Classifier Wins:
+       lda: 35
+        lr: 10
+       svc: 3
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.1887
+     By extractor:
+        64win: 0.1998
+       eegnet: 0.1993
+        xdawn: 0.1669
+
+============================================================
+  StudyI
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7616
+       eegnet: 0.7698
+        xdawn: 0.8674
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7855
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5798
+       knn: 0.5541
+       lda: 0.7889
+        lr: 0.7835
+       svc: 0.7031
+
+  4) Classifier Wins:
+       lda: 29
+        lr: 9
+       svc: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.2425
+     By extractor:
+        64win: 0.1764
+       eegnet: 0.1842
+        xdawn: 0.3667
+
+============================================================
+  StudyJ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7850
+       eegnet: 0.7865
+        xdawn: 0.8340
+
+  2) Mean Task AUC (test_auc):
+                       PB: 0.8134
+                       RC: 0.8177
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5872
+       knn: 0.5625
+       lda: 0.8258
+        lr: 0.8173
+       svc: 0.7183
+
+  4) Classifier Wins:
+       lda: 20
+        lr: 4
+
+  5) Mean ITR (bits/trial) by task:
+                       PB: 0.2343
+                       RC: 0.2592
+     By extractor:
+        64win: 0.1997
+       eegnet: 0.2097
+        xdawn: 0.3309
+
+============================================================
+  StudyK
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7870
+       eegnet: 0.7531
+        xdawn: 0.9485
+
+  2) Mean Task AUC (test_auc):
+                       AD: 0.7969
+                       CB: 0.7906
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6094
+       knn: 0.5851
+       lda: 0.7878
+        lr: 0.7668
+       svc: 0.6880
+
+  4) Classifier Wins:
+       lda: 25
+        lr: 5
+
+  5) Mean ITR (bits/trial) by task:
+                       AD: 0.2089
+                       CB: 0.2465
+     By extractor:
+        64win: 0.1793
+       eegnet: 0.1062
+        xdawn: 0.3977
+
+============================================================
+  StudyL
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7567
+       eegnet: 0.7933
+        xdawn: 0.9337
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8099
+                       RC: 0.7995
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6279
+       knn: 0.6018
+       lda: 0.8098
+        lr: 0.7942
+       svc: 0.7407
+
+  4) Classifier Wins:
+       lda: 82
+        lr: 14
+       svc: 2
+        dt: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.2335
+                       RC: 0.2035
+     By extractor:
+        64win: 0.1511
+       eegnet: 0.2142
+        xdawn: 0.3053
+
+============================================================
+  StudyN
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7490
+       eegnet: 0.7666
+        xdawn: 0.8928
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8273
+                      Dry: 0.7210
+                      Wet: 0.8602
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6451
+       knn: 0.6227
+       lda: 0.8232
+        lr: 0.8054
+       svc: 0.7553
+
+  4) Classifier Wins:
+       lda: 49
+        lr: 20
+        dt: 2
+       svc: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.3340
+                      Dry: 0.1814
+                      Wet: 0.3647
+     By extractor:
+        64win: 0.2254
+       eegnet: 0.2338
+        xdawn: 0.4209
+
+============================================================
+  StudyO
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8455
+       eegnet: 0.8920
+        xdawn: 0.9228
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8732
+                      SUP: 0.8998
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6431
+       knn: 0.5935
+       lda: 0.8838
+        lr: 0.8702
+       svc: 0.8113
+
+  4) Classifier Wins:
+       lda: 96
+        lr: 5
+       svc: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.3015
+                      SUP: 0.4013
+     By extractor:
+        64win: 0.2812
+       eegnet: 0.3215
+        xdawn: 0.4515
+
+============================================================
+  StudyQ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7976
+       eegnet: 0.8262
+        xdawn: 0.9700
+
+  2) Mean Task AUC (test_auc):
+     ColorIntensification: 0.8586
+            Grey-to-Color: 0.8756
+            Grey-to-White: 0.8461
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6762
+       knn: 0.6497
+       lda: 0.8447
+        lr: 0.8339
+       svc: 0.7860
+
+  4) Classifier Wins:
+       lda: 275
+        lr: 45
+       svc: 4
+
+  5) Mean ITR (bits/trial) by task:
+     ColorIntensification: 0.4050
+            Grey-to-Color: 0.4151
+            Grey-to-White: 0.4001
+     By extractor:
+        64win: 0.1794
+       eegnet: 0.2399
+        xdawn: 0.8009
+
+============================================================
+  StudyR
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8498
+       eegnet: 0.9001
+        xdawn: 0.9160
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8859
+          CrystalizeLarge: 0.8966
+          CrystalizeSmall: 0.8853
+            EinsteinLarge: 0.8824
+            EinsteinSmall: 0.8931
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6615
+       knn: 0.6466
+       lda: 0.8881
+        lr: 0.8810
+       svc: 0.8240
+
+  4) Classifier Wins:
+       lda: 229
+        lr: 58
+       svc: 13
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.4058
+          CrystalizeLarge: 0.3571
+          CrystalizeSmall: 0.3877
+            EinsteinLarge: 0.3615
+            EinsteinSmall: 0.4164
+     By extractor:
+        64win: 0.2677
+       eegnet: 0.3916
+        xdawn: 0.4979
+
+============================================================
+  StudyS1
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8708
+       eegnet: 0.9265
+        xdawn: 0.8599
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8970
+                     Face: 0.8622
+                    House: 0.8980
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6405
+       knn: 0.6174
+       lda: 0.8833
+        lr: 0.8763
+       svc: 0.7995
+
+  4) Classifier Wins:
+       lda: 68
+        lr: 18
+       svc: 3
+        dt: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.3756
+                     Face: 0.3683
+                    House: 0.3781
+     By extractor:
+        64win: 0.3070
+       eegnet: 0.4487
+        xdawn: 0.3664
+
+============================================================
+  StudyS2
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8591
+       eegnet: 0.8938
+        xdawn: 0.8760
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8871
+                    House: 0.8589
+                     Tool: 0.8828
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6305
+       knn: 0.6015
+       lda: 0.8807
+        lr: 0.8709
+       svc: 0.7897
+
+  4) Classifier Wins:
+       lda: 178
+        lr: 30
+       svc: 7
+        dt: 1
+
+  5) Mean ITR (bits/trial) by task:
+                       CB: 0.3816
+                    House: 0.3590
+                     Tool: 0.3898
+     By extractor:
+        64win: 0.3290
+       eegnet: 0.3842
+        xdawn: 0.4172
+
+Plots saved to ./Results/new_plots/
+
+============================================================
+  StudyA
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7603
+       eegnet: 0.7819
+        xdawn: 0.9578
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8390
+                       RC: 0.8286
+                       RD: 0.8042
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6296
+       knn: 0.6034
+       lda: 0.8162
+        lr: 0.8032
+       svc: 0.7459
+
+  4) Classifier Wins:
+       lda: 97
+        lr: 13
+       svc: 7
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 57.3692
+                       RC: 52.7571
+                       RD: 48.8621
+     By extractor:
+        64win: 47.8050
+       eegnet: 47.0012
+        xdawn: 64.1822
+
+============================================================
+  StudyB
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7481
+       eegnet: 0.7495
+        xdawn: 0.7961
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7847
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6098
+       knn: 0.5955
+       lda: 0.8033
+        lr: 0.7958
+       svc: 0.7428
+
+  4) Classifier Wins:
+       lda: 48
+        lr: 5
+       svc: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 40.2465
+     By extractor:
+        64win: 37.8461
+       eegnet: 41.9488
+        xdawn: 40.9445
+
+============================================================
+  StudyC
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7493
+       eegnet: 0.7530
+        xdawn: 0.7533
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7518
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5706
+       knn: 0.5549
+       lda: 0.8032
+        lr: 0.7854
+       svc: 0.6818
+
+  4) Classifier Wins:
+       lda: 41
+        lr: 4
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 46.7630
+     By extractor:
+        64win: 49.3457
+       eegnet: 48.3832
+        xdawn: 42.5603
+
+============================================================
+  StudyD
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8504
+       eegnet: 0.8414
+        xdawn: 0.9132
+
+  2) Mean Task AUC (test_auc):
+                       RC: 0.8683
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6829
+       knn: 0.6537
+       lda: 0.8423
+        lr: 0.8405
+       svc: 0.7970
+
+  4) Classifier Wins:
+       lda: 37
+       svc: 9
+        lr: 4
+        dt: 1
+
+  5) Mean ITR (bits/min) by task:
+                       RC: 56.6053
+     By extractor:
+        64win: 53.5219
+       eegnet: 53.1362
+        xdawn: 63.1579
+
+============================================================
+  StudyE
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8157
+       eegnet: 0.8277
+        xdawn: 0.8974
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8469
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5956
+       knn: 0.5761
+       lda: 0.8336
+        lr: 0.8110
+       svc: 0.7426
+
+  4) Classifier Wins:
+       lda: 19
+        lr: 4
+       svc: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 55.5776
+     By extractor:
+        64win: 50.3890
+       eegnet: 59.1103
+        xdawn: 57.2336
+
+============================================================
+  StudyF
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7876
+       eegnet: 0.8004
+        xdawn: 0.8876
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8252
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6604
+       knn: 0.6530
+       lda: 0.8388
+        lr: 0.8233
+       svc: 0.7670
+
+  4) Classifier Wins:
+       lda: 22
+        lr: 8
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 51.1625
+     By extractor:
+        64win: 46.8319
+       eegnet: 49.9659
+        xdawn: 56.6897
+
+============================================================
+  StudyG
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8477
+       eegnet: 0.8549
+        xdawn: 0.8653
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8560
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6126
+       knn: 0.5908
+       lda: 0.8604
+        lr: 0.8432
+       svc: 0.7679
+
+  4) Classifier Wins:
+       lda: 58
+        lr: 2
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 56.2428
+     By extractor:
+        64win: 54.4233
+       eegnet: 56.3318
+        xdawn: 57.9734
+
+============================================================
+  StudyH
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7838
+       eegnet: 0.7606
+        xdawn: 0.6846
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7430
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5819
+       knn: 0.5608
+       lda: 0.7695
+        lr: 0.7644
+       svc: 0.6798
+
+  4) Classifier Wins:
+       lda: 35
+        lr: 10
+       svc: 3
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 47.1260
+     By extractor:
+        64win: 48.5751
+       eegnet: 48.0256
+        xdawn: 44.7773
+
+============================================================
+  StudyI
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7616
+       eegnet: 0.7698
+        xdawn: 0.8674
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.7855
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5798
+       knn: 0.5541
+       lda: 0.7889
+        lr: 0.7835
+       svc: 0.7031
+
+  4) Classifier Wins:
+       lda: 29
+        lr: 9
+       svc: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 49.8876
+     By extractor:
+        64win: 45.9367
+       eegnet: 46.6271
+        xdawn: 57.0989
+
+============================================================
+  StudyJ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7850
+       eegnet: 0.7865
+        xdawn: 0.8340
+
+  2) Mean Task AUC (test_auc):
+                       PB: 0.8134
+                       RC: 0.8177
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.5872
+       knn: 0.5625
+       lda: 0.8258
+        lr: 0.8173
+       svc: 0.7183
+
+  4) Classifier Wins:
+       lda: 20
+        lr: 4
+
+  5) Mean ITR (bits/min) by task:
+                       PB: 41.0316
+                       RC: 41.4733
+     By extractor:
+        64win: 38.9483
+       eegnet: 38.9083
+        xdawn: 45.9007
+
+============================================================
+  StudyK
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7870
+       eegnet: 0.7531
+        xdawn: 0.9485
+
+  2) Mean Task AUC (test_auc):
+                       AD: 0.7969
+                       CB: 0.7906
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6094
+       knn: 0.5851
+       lda: 0.7878
+        lr: 0.7668
+       svc: 0.6880
+
+  4) Classifier Wins:
+       lda: 25
+        lr: 5
+
+  5) Mean ITR (bits/min) by task:
+                       AD: 46.3146
+                       CB: 51.1178
+     By extractor:
+        64win: 46.7611
+       eegnet: 40.1085
+        xdawn: 59.2790
+
+============================================================
+  StudyL
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7567
+       eegnet: 0.7933
+        xdawn: 0.9337
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8099
+                       RC: 0.7995
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6279
+       knn: 0.6018
+       lda: 0.8098
+        lr: 0.7942
+       svc: 0.7407
+
+  4) Classifier Wins:
+       lda: 82
+        lr: 14
+       svc: 2
+        dt: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 41.1389
+                       RC: 39.1844
+     By extractor:
+        64win: 36.3601
+       eegnet: 40.0420
+        xdawn: 45.0601
+
+============================================================
+  StudyN
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7490
+       eegnet: 0.7666
+        xdawn: 0.8928
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8273
+                      Dry: 0.7210
+                      Wet: 0.8602
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6451
+       knn: 0.6227
+       lda: 0.8232
+        lr: 0.8054
+       svc: 0.7553
+
+  4) Classifier Wins:
+       lda: 49
+        lr: 20
+        dt: 2
+       svc: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 45.9445
+                      Dry: 37.3595
+                      Wet: 47.4565
+     By extractor:
+        64win: 39.9164
+       eegnet: 40.7372
+        xdawn: 50.1067
+
+============================================================
+  StudyO
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8455
+       eegnet: 0.8920
+        xdawn: 0.9228
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8732
+                      SUP: 0.8998
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6431
+       knn: 0.5935
+       lda: 0.8838
+        lr: 0.8702
+       svc: 0.8113
+
+  4) Classifier Wins:
+       lda: 96
+        lr: 5
+       svc: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 55.0684
+                      SUP: 59.7754
+     By extractor:
+        64win: 53.8340
+       eegnet: 55.9307
+        xdawn: 62.5009
+
+============================================================
+  StudyQ
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.7976
+       eegnet: 0.8262
+        xdawn: 0.9700
+
+  2) Mean Task AUC (test_auc):
+     ColorIntensification: 0.8586
+            Grey-to-Color: 0.8756
+            Grey-to-White: 0.8461
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6762
+       knn: 0.6497
+       lda: 0.8447
+        lr: 0.8339
+       svc: 0.7860
+
+  4) Classifier Wins:
+       lda: 275
+        lr: 45
+       svc: 4
+
+  5) Mean ITR (bits/min) by task:
+     ColorIntensification: 57.5270
+            Grey-to-Color: 57.9370
+            Grey-to-White: 57.0061
+     By extractor:
+        64win: 47.0134
+       eegnet: 51.5950
+        xdawn: 73.8617
+
+============================================================
+  StudyR
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8498
+       eegnet: 0.9001
+        xdawn: 0.9160
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8859
+          CrystalizeLarge: 0.8966
+          CrystalizeSmall: 0.8853
+            EinsteinLarge: 0.8824
+            EinsteinSmall: 0.8931
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6615
+       knn: 0.6466
+       lda: 0.8881
+        lr: 0.8810
+       svc: 0.8240
+
+  4) Classifier Wins:
+       lda: 229
+        lr: 58
+       svc: 13
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 59.6056
+          CrystalizeLarge: 57.2714
+          CrystalizeSmall: 58.9580
+            EinsteinLarge: 57.6665
+            EinsteinSmall: 60.1113
+     By extractor:
+        64win: 53.1866
+       eegnet: 59.5845
+        xdawn: 63.3966
+
+============================================================
+  StudyS1
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8708
+       eegnet: 0.9265
+        xdawn: 0.8599
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8970
+                     Face: 0.8622
+                    House: 0.8980
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6405
+       knn: 0.6174
+       lda: 0.8833
+        lr: 0.8763
+       svc: 0.7995
+
+  4) Classifier Wins:
+       lda: 68
+        lr: 18
+       svc: 3
+        dt: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 58.8451
+                     Face: 58.3598
+                    House: 58.8287
+     By extractor:
+        64win: 55.4822
+       eegnet: 62.6686
+        xdawn: 57.8828
+
+============================================================
+  StudyS2
+============================================================
+
+  1) Mean Extractor AUC (test_auc):
+        64win: 0.8591
+       eegnet: 0.8938
+        xdawn: 0.8760
+
+  2) Mean Task AUC (test_auc):
+                       CB: 0.8871
+                    House: 0.8589
+                     Tool: 0.8828
+
+  3) Average Classifier AUC (cv_best_roc_auc):
+        dt: 0.6305
+       knn: 0.6015
+       lda: 0.8807
+        lr: 0.8709
+       svc: 0.7897
+
+  4) Classifier Wins:
+       lda: 178
+        lr: 30
+       svc: 7
+        dt: 1
+
+  5) Mean ITR (bits/min) by task:
+                       CB: 58.8824
+                    House: 57.1053
+                     Tool: 59.1101
+     By extractor:
+        64win: 56.5360
+       eegnet: 58.9482
+        xdawn: 59.6136
+
+Plots saved to ./Results/new_plots/
