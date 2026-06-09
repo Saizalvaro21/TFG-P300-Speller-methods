@@ -1,0 +1,70 @@
+Las interfaces cerebro-computador (BCI) surgen como respuesta a una necesidad clínica
+real: ofrecer un canal de comunicación a personas que han perdido toda capacidad de
+movimiento voluntario. Patologías como la esclerosis lateral amiotrófica (ELA) o el
+síndrome de enclaustramiento (\textit{locked-in syndrome}) dejan al paciente sin
+posibilidad de hablar, escribir o realizar gestos, de modo que la actividad cerebral
+se convierte en su única vía de interacción con el mundo exterior.
+ 
+Dentro de los paradigmas BCI, los deletreadores basados en el potencial evocado P300
+figuran entre los más estudiados desde que Farwell y Donchin propusieron el primer
+sistema en 1988~\cite{farwell1988}. El P300 es un potencial relacionado con eventos
+(\textit{Event-Related Potential}, ERP) que se manifiesta como una deflexión positiva
+en el electroencefalograma (EEG) registrada aproximadamente 300~ms después de que el
+usuario percibe un estímulo infrecuente y relevante para la tarea, siguiendo el
+llamado paradigma \textit{oddball}~\cite{sutton1965, polich2007}. Su principio de
+funcionamiento aplicado al deletreo es directo: el usuario observa una matriz de
+caracteres cuyas filas y columnas se iluminan de forma aleatoria y concentra su
+atención en el carácter que desea escribir. Solo las intensificaciones que contienen
+ese carácter actúan como estímulo objetivo y evocan el P300; el sistema lo detecta y,
+por intersección entre la fila y la columna responsables, infiere el carácter. Una
+ventaja fundamental de este paradigma es que no exige entrenamiento motor previo por
+parte del usuario, lo que lo hace especialmente adecuado para pacientes con
+discapacidades motoras severas.
+ 
+No obstante, la detección fiable de la respuesta P300 plantea un reto técnico considerable. La
+señal de interés tiene una amplitud de apenas unos pocos microvoltios y aparece
+inmersa en ruido de fondo de magnitud muy superior. En consecuencia, la etapa de
+extracción de características resulta determinante para el rendimiento global del
+sistema: la elección del método adecuado puede marcar la diferencia entre un
+deletreador funcional y uno que no resulte práctico para uso clínico real.
+ 
+A lo largo de las últimas décadas se han propuesto numerosas técnicas para abordar
+esta extracción. Métodos clásicos como el promediado en ventanas temporales o los
+filtros espaciales xDAWN~\cite{rivet2009} están bien establecidos, al igual que
+arquitecturas de aprendizaje profundo más recientes como EEGNet~\cite{lawhern2018}.
+Ninguno de estos métodos es nuevo en sí mismo; sin embargo, las comparaciones
+publicadas hasta la fecha se han llevado a cabo, por lo general, sobre un único estudio
+o con un número reducido de sujetos en condiciones experimentales homogéneas. Esta
+limitación en la escala de evaluación ha impedido obtener conclusiones generalizables
+sobre las ventajas reales de cada estrategia cuando se enfrenta a la variabilidad
+inherente a diferentes equipos de registro, configuraciones de electrodos, variantes
+del paradigma P300 y poblaciones de usuarios.
+ 
+Esta situación ha cambiado con la reciente publicación del \textit{benchmark}
+BigP3BCI~\cite{sosulski2021}. Con 18 estudios independientes y cerca de 200 sujetos,
+se trata del mayor conjunto de datos unificado disponible para el paradigma BCI-P300.
+Por primera vez, es posible evaluar los métodos existentes sobre un banco de pruebas
+lo suficientemente amplio y heterogéneo como para extraer conclusiones con mayor
+validez externa. Además, la escala del conjunto de datos abre una segunda línea de
+investigación que hasta ahora no era viable: entrenar un modelo global de
+\textit{transfer learning} que aproveche los datos de todos los estudios y sujetos
+disponibles, con el objetivo de construir un sistema capaz de funcionar sin necesidad
+de datos de entrenamiento específicos del nuevo usuario, lo que supondría una ventaja
+práctica significativa en el contexto clínico.
+ 
+Partiendo del repositorio EUREKA2025~\cite{eureka2025}, que proporciona un
+\textit{pipeline} de clasificación de P300 ya validado sobre parte de este
+\textit{benchmark}, el presente trabajo extiende dicho \textit{pipeline} al conjunto
+completo de BigP3BCI e incorpora métodos basados en aprendizaje profundo~\cite{bishopbook} con
+\textit{transfer learning}. EUREKA2025 implementa una cadena de procesamiento clásica
+sobre la que se asienta este trabajo: preprocesamiento con MNE-Python (filtrado paso
+banda, selección de canales, \textit{epoching} y corrección de línea base),
+extracción de características mediante ventanas temporales de amplitud media
+(\textit{64-window}) y filtros espaciales xDAWN~\cite{rivet2009}, y un conjunto de
+clasificadores clásicos del aprendizaje automático (LDA, Regresión Logística, SVM,
+KNN y Árboles de Decisión) evaluados bajo un protocolo común de validación cruzada y
+optimización de umbral. La motivación central no es, por tanto, proponer técnicas
+nuevas, sino aprovechar una escala de datos sin precedentes para ofrecer una
+comparación sistemática entre estrategias clásicas y modernas, y explorar si la
+abundancia de datos permite construir modelos de transferencia globales que reduzcan
+o eliminen la necesidad de ajuste fino individual.

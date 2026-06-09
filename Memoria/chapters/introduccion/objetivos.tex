@@ -1,0 +1,16 @@
+El objetivo principal de este Trabajo Fin de Grado es aprovechar la escala sin precedentes del conjunto de datos BigP3BCI~\cite{sosulski2021} (18 estudios independientes y aproximadamente 200 sujetos) para comparar de forma sistemática distintos métodos de extracción de características para la detección de P300 en interfaces cerebro-computador, y explorar el potencial del aprendizaje por transferencia a gran escala dentro de este paradigma. Este objetivo general se concreta en los siguientes objetivos específicos:
+ 
+\begin{objetive}
+\item Extender el \textit{pipeline} de clasificación de P300 del repositorio EUREKA2025~\cite{eureka2025} al conjunto completo de BigP3BCI, adaptando las etapas de preprocesamiento, extracción de características y evaluación para cubrir la totalidad de estudios y sujetos disponibles.
+
+\item Comparar tres métodos de extracción de características con filosofías distintas: características temporales basadas en ventanas de amplitud media (\textit{64-window}), filtros espaciales xDAWN~\cite{rivet2009} y \textit{embeddings} generados por la red neuronal EEGNet~\cite{lawhern2018}.
+
+\item Evaluar cinco clasificadores supervisados: Análisis Discriminante Lineal (LDA), Regresión Logística (LR), Máquinas de Vectores Soporte (SVM), K-Vecinos Más Cercanos (KNN) y Árboles de Decisión (DT) analizando su rendimiento en combinación con cada extractor de características.
+
+\item Aplicar una estrategia de aprendizaje por transferencia (\textit{transfer learning}) sobre EEGNet en dos fases: primero, un ajuste fino global entrenado conjuntamente con los datos de los 18 estudios de BigP3BCI; después, una fase de personalización por sujeto partiendo de ese modelo global. Esta progresión permite cuantificar por separado el valor de un modelo universal, que puede desplegarse sin calibración previa, y la mejora adicional que aporta la adaptación a cada usuario.
+
+\item Proponer un \textit{ensemble} que combine las predicciones de xDAWN y EEGNet con ajuste por sujeto, aprovechando la complementariedad, que teoricamente deberían tener, entre un filtro espacial clásico y una representación aprendida por red neuronal.
+
+\item Respaldar todas las comparaciones con un an\'alisis y validaci\'on estadisticamente riguroso que permitan extraer conclusiones generalizables, aprovechando la diversidad de condiciones experimentales presentes en BigP3BCI.
+\end{objetive}
+ 

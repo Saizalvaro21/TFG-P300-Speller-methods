@@ -1,0 +1,27 @@
+El proceso de \emph{fine-tuning} de EEGNet busca adaptar un modelo pre-entrenado en imaginer\'ia motora al dominio de detecci\'on de P300. EEGNet~\cite{lawhern2018} es una red neuronal convolucional compacta dise\~nada espec\'ificamente para se\~nales EEG, con apenas unos pocos miles de par\'ametros, lo que la hace especialmente adecuada para los reg\'imenes de datos reducidos t\'ipicos de BCI. Su arquitectura consta de tres bloques convolucionales: (i) una convoluci\'on temporal que act\'ua como banco de filtros paso banda aprendido; (ii) una \emph{depthwise convolution} sobre el eje de canales, que aprende filtros espaciales an\'alogos a los de xDAWN pero de forma \emph{end-to-end}; y (iii) una \emph{separable convolution} que combina la informaci\'on temporal y espacial resultante. La implementaci\'on empleada en este trabajo se basa en la descripci\'on original del art\'iculo de Lawhern~et~al.~\cite{lawhern2018}, adaptada al marco de entrenamiento y al formato de datos del \textit{pipeline} de EUREKA2025. Sobre ella se han evaluado tres configuraciones progresivas: el modelo pre-entrenado sin adaptar (EEGNet base), el \emph{fine-tuning} global con datos agregados de los 18~estudios (EEGNet Finetuned o P3EEGNet) y el \emph{fine-tuning} agresivo por sujeto con mayor tasa de aprendizaje (P3EEGNet Aggressive Finetune).
+
+La Figura~\ref{fig:eegnet_comp} compara el AUC medio de estas tres variantes en cada estudio. Se observa una tendencia clara de mejora progresiva: el \emph{fine-tuning} global mejora al modelo base en 16 de 18~estudios, y la adaptaci\'on agresiva por sujeto a\~nade mejoras adicionales en la mayor\'ia de casos. El mayor salto se produce en StudyB, donde el AUC pasa de 0,738 con el modelo global a 0,852 tras la personalizaci\'on por sujeto. La \'unica excepci\'on a esta tendencia es StudyN: en este estudio, el paso de P3EEGNet (0,761) al \emph{fine-tuning} agresivo por sujeto (0,711) supone un retroceso de aproximadamente 0,05 puntos de AUC, siendo el \'unico caso de los 18 en el que la adaptaci\'on individual empeora el rendimiento frente al modelo global. Esto es coherente con la explicaci\'on dada en la Secci\'on~\ref{SEC:COMPEXT} para el comportamiento de EEGNet en condiciones con pocas \'epocas \textit{target} efectivas por sujeto: cuando los datos disponibles por usuario no son suficientes, el ajuste agresivo se sobreajusta al ruido individual y degrada la representaci\'on global.
+
+\begin{figure}{fig:eegnet_comp}{Comparaci\'on de las variantes de EEGNet por estudio: P3EEGNet (pre-entrenado con \emph{fine-tuning} global), EEGNet Finetuned (por sujeto) y EEGNet Aggresivo.}
+\includegraphics[width=\textwidth]{img/eegnet_comparison.png}
+\end{figure}
+
+\FloatBarrier
+
+Un aspecto cr\'itico es si estas mejoras consiguen acercar el rendimiento de EEGNet al de xDAWN. La Figura~\ref{fig:aggressive_scatter} presenta un diagrama de dispersi\'on sujeto a sujeto, comparando el AUC del \emph{fine-tuning} agresivo frente a xDAWN. Cada punto representa una combinaci\'on sujeto-tarea, coloreada por estudio.
+
+\begin{figure}{fig:aggressive_scatter}{Comparaci\'on sujeto a sujeto: EEGNet agresivo vs xDAWN. Los puntos por encima de la diagonal indican superioridad de EEGNet y viceversa.}
+\includegraphics[width=0.65\textwidth]{img/aggressive_vs_xdawn_scatter.png}
+\end{figure}
+
+La mayor\'ia de puntos se sit\'uan por debajo de la diagonal ($y = x$), lo que confirma que xDAWN sigue siendo superior en la comparaci\'on global. Sin embargo, se identifican varios grupos de sujetos donde EEGNet iguala o supera a xDAWN:
+
+\begin{itemize}
+    \item En StudyS1 y StudyS2 (c\'irculos cian), numerosos sujetos se sit\'uan por encima de la diagonal, indicando que el \emph{transfer learning} captura caracter\'isticas relevantes que los filtros espaciales cl\'asicos no detectan en estos paradigmas.
+    \item En StudyH (c\'irculos violeta), donde xDAWN obtiene su peor rendimiento global, EEGNet agresivo proporciona un AUC superior para la mayor\'ia de sujetos.
+    \item En los estudios con AUC alto de xDAWN ($>$ 0,9), como StudyQ, ambos m\'etodos convergen hacia valores similares.
+\end{itemize}
+
+A pesar de las mejoras logradas con el \emph{fine-tuning} progresivo, EEGNet no supera a xDAWN en la comparaci\'on global. Esto sugiere que los filtros espaciales optimizados espec\'ificamente para P300 que proporciona xDAWN siguen siendo m\'as eficaces para maximizar la relaci\'on se\~nal-ruido del potencial evocado. No obstante, la complementariedad entre ambos m\'etodos, cada uno sobresale en estudios donde el otro falla, es precisamente lo que permite al \emph{ensemble} alcanzar resultados superiores a ambos.
+
+\FloatBarrier

@@ -1,0 +1,89 @@
+El dataset BigP3BCI incluye m\'ultiples variantes de paradigma BCI, lo que permite estudiar c\'omo afecta la tarea experimental al rendimiento de clasificaci\'on. La Figura~\ref{fig:task_auc} muestra el AUC medio por tipo de tarea, agregado sobre todos los estudios y extractores.
+
+\begin{figure}{fig:task_auc}{AUC medio por tipo de tarea BCI, agregado sobre todos los estudios.}
+\includegraphics[width=0.6\textwidth]{img/task_auc.png}
+\end{figure}
+
+La tarea \emph{checkerboard} (CB) obtiene el mejor rendimiento medio (AUC\,=\,0,845), seguida de \emph{row-column} (RC, 0,837), \emph{adaptive} (AD, 0,820) y \emph{random} (RD, 0,815). Las diferencias entre tareas son moderadas, con una separaci\'on de 0,03 entre la mejor y la peor. La variabilidad es mayor en CB y RC, reflejando la heterogeneidad de los estudios que utilizan estos paradigmas.
+
+\FloatBarrier
+
+La Tabla~\ref{tab:auc_tareas} detalla el AUC por tarea en los estudios que incluyen m\'ultiples paradigmas, lo que permite una comparaci\'on intra-sujeto m\'as controlada.
+
+\begin{table}{tab:auc_tareas}{AUC medio en test por tarea en estudios con m\'ultiples paradigmas.}
+\begin{tabular}{llc}
+\toprule
+\textbf{Estudio} & \textbf{Tarea} & \textbf{AUC medio} \\
+\midrule
+\multirow{3}{*}{StudyA} & CB & 0,845 \\
+ & RC & 0,831 \\
+ & RD & 0,815 \\
+\midrule
+\multirow{2}{*}{StudyK} & AD & 0,855 \\
+ & CB & 0,826 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\subsubsection{Tasa de transferencia de informaci\'on}
+
+Para la aplicaci\'on pr\'actica de un sistema BCI, la precisi\'on no es el \'unico factor relevante: la velocidad de comunicaci\'on tambi\'en importa. La \emph{tasa de transferencia de informaci\'on} (ITR, del ingl\'es \emph{Information Transfer Rate}) combina ambos aspectos en una \'unica m\'etrica, expresada en bits por minuto. Se ha utilizado la f\'ormula de Wolpaw~\cite{wolpaw2000}:
+
+\begin{equation}
+\text{B} = \log_2 N + P \log_2 P + (1-P) \log_2 \frac{1-P}{N-1}, \qquad \text{ITR} = \frac{60 \cdot B}{T}
+\label{eq:itr}
+\end{equation}
+
+\noindent donde $N$ es el n\'umero de grafemas de la matriz (36 o 72 seg\'un el estudio), $P$ es la \emph{precisi\'on} de clasificaci\'on (entendida aqu\'i como la proporci\'on de caracteres correctamente identificados por el sistema sobre el total de caracteres intentados, es decir, la tasa de acierto a nivel de s\'imbolo tras combinar las decisiones de fila y columna) y $T$ es el tiempo medio por selecci\'on de car\'acter en segundos, incluyendo tanto la fase de estimulaci\'on como las pausas entre caracteres. El \emph{SOA} (\emph{Stimulus Onset Asynchrony}) es el intervalo que transcurre entre el inicio de una intensificaci\'on y el inicio de la siguiente; depende del protocolo de cada estudio y determina, junto con el n\'umero de intensificaciones empleadas, el tiempo que tarda el sistema en emitir una decisi\'on. Un SOA corto acelera la escritura pero deja menos margen al cerebro para recuperarse entre est\'imulos y puede reducir la amplitud del P300, mientras que un SOA largo facilita la detecci\'on a costa de un rendimiento m\'as lento.
+
+A diferencia de aproximaciones previas que utilizan un valor fijo de $T$, en este trabajo se ha extra\'ido el tiempo real por car\'acter de cada sujeto a partir de las marcas temporales de los est\'imulos en los archivos EDF originales. Esta extracci\'on se basa en la detecci\'on de los flancos de subida del canal \texttt{StimulusBegin}, lo que permite identificar el SOA y las fronteras entre caracteres. Para cada estudio se calculan as\'i tres par\'ametros temporales que se resumen en la Tabla~\ref{tab:timing_estudios}: el SOA en milisegundos; el tiempo medio por car\'acter $\bar{T}$ en segundos, que es el valor que interviene directamente en el c\'alculo del ITR; y el n\'umero medio de intensificaciones (o \emph{flashes}) empleadas por car\'acter, que combina el n\'umero de secuencias de la matriz con el n\'umero de intensificaciones por secuencia y permite interpretar de forma homog\'enea los tiempos reportados.
+
+La Tabla~\ref{tab:timing_estudios} resume los par\'ametros temporales extra\'idos por estudio.
+
+\begin{table}{tab:timing_estudios}{Par\'ametros temporales extra\'idos de los archivos EDF por estudio. SOA: \emph{Stimulus Onset Asynchrony}, intervalo en milisegundos entre el inicio de dos intensificaciones consecutivas. Tiempo medio por car\'acter: duraci\'on media (en segundos) empleada por cada sujeto para seleccionar un car\'acter, incluyendo todas sus repeticiones y pausas. Intensificaciones por car\'acter: n\'umero medio de est\'imulos (\emph{flashes}) presentados antes de emitir una decisi\'on.}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Estudio} & \textbf{SOA (ms)} & \textbf{Tiempo medio (s/car\'acter)} & \textbf{Intensificaciones/car\'acter} \\
+\midrule
+StudyA & 125 & 18,5 & 120 \\
+StudyB & 242 & 46,2 & 170 \\
+StudyC & 125 & 8,0 & 24 \\
+StudyD & 125 & 10,8 & 59 \\
+StudyE & 125 & 10,8 & 58 \\
+StudyF & 250 & 23,3 & 79 \\
+StudyG & 125 & 9,7 & 50 \\
+StudyH & 125 & 8,4 & 40 \\
+StudyI & 125 & 14,5 & 88 \\
+StudyJ & 125 & 8,1 & 37 \\
+StudyK & 125 & 12,3 & 71 \\
+StudyL & 250 & 31,5 & 112 \\
+StudyN & 250 & 24,0 & 81 \\
+StudyO & 125 & 12,4 & 71 \\
+StudyQ & 125 & 15,8 & 98 \\
+StudyR & 188 & 20,7 & 89 \\
+StudyS1 & 188 & 26,5 & 120 \\
+StudyS2 & 188 & 26,5 & 120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los tiempos por car\'acter var\'ian dr\'asticamente entre estudios: desde 8,0\,s en StudyC (paradigma r\'apido con pocos est\'imulos por car\'acter) hasta 46,2\,s en StudyB (paradigma lento con muchas repeticiones, sujetos con ELA). Esta variabilidad justifica el uso de tiempos reales frente a una constante fija.
+
+\FloatBarrier
+
+La Figura~\ref{fig:itr} muestra el ITR obtenido por cada extractor y estudio, anotando el tiempo medio por car\'acter utilizado en el c\'alculo.
+
+\begin{landscape}
+\begin{figure}{fig:itr}{Tasa de transferencia de informaci\'on (bits/min) por estudio y extractor, con tiempos reales extra\'idos de los archivos EDF.}
+\includegraphics[width=\linewidth]{img/itr.png}
+\end{figure}
+\end{landscape}
+
+Los estudios con tiempos cortos por car\'acter (StudyC, StudyG, StudyH) alcanzan los mayores ITR, superando los 25~bits/min con el \emph{ensemble}. En el extremo opuesto, StudyB (con sujetos que padecen ELA y un protocolo lento) obtiene un ITR inferior a 5~bits/min a pesar de alcanzar un AUC razonable (0,866 con \emph{ensemble}). Esto ilustra c\'omo el dise\~no del protocolo experimental tiene un impacto tan determinante como la precisi\'on del clasificador sobre el rendimiento pr\'actico del sistema BCI.
+
+En t\'erminos de extractores, el \emph{ensemble} obtiene el mayor ITR en todos los estudios, seguido de xDAWN. Las configuraciones basadas en xDAWN\,+\,LDA son las m\'as eficientes tambi\'en desde el punto de vista de velocidad de comunicaci\'on.
+
+\FloatBarrier

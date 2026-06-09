@@ -1,0 +1,21 @@
+Como se ha mencionado en la sección anterior, el modelo EEGNet utilizado como extractor de características fue preentrenado sobre datos de imaginación motora del BCI Competition IV-2a (4 clases, 9 sujetos). El dominio de origen y el dominio objetivo son bastante diferentes: la imaginación motora genera patrones de desincronización y sincronización en las bandas mu y beta, mientras que el P300 es un potencial evocado de latencia y topografía características. Por tanto, para que los \textit{embeddings} de EEGNet resulten realmente útiles para la tarea de detección de P300, es necesario adaptar los pesos de la red.
+ 
+La adaptación al dominio del P300 implica, en primer lugar, modificar la capa de salida de la red. El modelo original está configurado para clasificar 4 clases de imaginación motora, pero la detección de P300 es un problema de clasificación binaria (\textit{target} vs.\ \textit{non-target}). Se sustituye por tanto la última capa densa por una nueva con 2 salidas. La implementación se realiza en PyTorch~\cite{paszke2019}.
+ 
+\subsubsection{\textit{Fine-tuning} global (Etapa~1)}\label{subsubsec:ft-global}
+ 
+La primera etapa consiste en un entrenamiento global sobre los datos de P300 procedentes de los 18 estudios de BigP3BCI. Se agrupan las épocas de entrenamiento de todos los sujetos en un único conjunto y se entrena la red completa con una tasa de aprendizaje baja de $1 \times 10^{-4}$, durante un máximo de 20 épocas de entrenamiento, con parada anticipada (\textit{early stopping}) si la pérdida de validación no mejora durante varias épocas consecutivas.
+ 
+El objetivo de esta fase es que las capas convolucionales de la red, que originalmente capturan patrones de imaginación motora, se adapten para detectar las características temporales y espaciales del P300: la deflexión positiva centroparietal entre 250 y 500~ms post-estímulo. Al emplear una tasa de aprendizaje reducida, se evita destruir por completo las representaciones aprendidas durante el preentrenamiento, que pueden seguir siendo parcialmente útiles como punto de partida.
+ 
+El modelo resultante de esta etapa se guarda como \textit{checkpoint} y sirve de base para la segunda etapa.
+ 
+\subsubsection{\textit{Fine-tuning} por sujeto (Etapa~2)}\label{subsubsec:ft-sujeto}
+ 
+La segunda etapa parte del \textit{checkpoint} global y realiza un \textit{fine-tuning} individualizado con los datos de entrenamiento de cada sujeto por separado. Las señales EEG presentan una variabilidad inter-sujeto muy elevada, tanto en la amplitud del P300 como en su distribución topográfica, por lo que un modelo entrenado de forma genérica puede no capturar bien las particularidades de cada individuo.
+ 
+En la configuración estándar, se emplea una tasa de aprendizaje aún más baja ($1 \times 10^{-5}$) y se entrena durante un máximo de 10 épocas, con parada anticipada. Esta configuración conservadora pretende ajustar los pesos lo justo para adaptarse al sujeto sin caer en sobreajuste, especialmente cuando el número de épocas de entrenamiento disponibles es limitado.
+ 
+Adicionalmente, se ha probado una variante más agresiva del \textit{fine-tuning} por sujeto, con una tasa de aprendizaje de $1 \times 10^{-3}$ y un máximo de 40 épocas de entrenamiento. Esta variante está pensada para sujetos cuyos patrones difieren mucho de la media, de forma que una adaptación más intensa podría resultar beneficiosa. Sin embargo, el riesgo de sobreajuste es mayor en este caso, sobre todo para sujetos con pocas épocas de entrenamiento.
+ 
+El resultado final de este proceso es un conjunto de modelos personalizados, uno por sujeto, cuyos \textit{embeddings} de la penúltima capa se utilizan como características de entrada para los clasificadores. Se espera que estos \textit{embeddings} ajustados capturen mejor las particularidades de cada sujeto en comparación con los \textit{embeddings} del modelo preentrenado sin adaptar.

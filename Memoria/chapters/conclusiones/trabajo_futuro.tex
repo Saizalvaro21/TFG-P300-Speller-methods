@@ -1,0 +1,17 @@
+A partir de los resultados y limitaciones identificados en este trabajo, se proponen las siguientes l\'ineas de investigaci\'on futuras:
+
+\begin{itemize}
+    \item \textbf{Arquitecturas m\'as avanzadas.} Los resultados de EEGNet sugieren que hay margen de mejora en el enfoque de aprendizaje profundo. Se podr\'ia explorar el uso de arquitecturas m\'as recientes como EEGConformer o modelos basados en mecanismos de atenci\'on (\textit{attention}), que podr\'ian capturar mejor las dependencias temporales y espaciales de los potenciales evocados P300.
+
+    \item \textbf{Estrategias de \textit{ensemble} m\'as sofisticadas.} En este trabajo se ha empleado un \textit{ensemble} b\'asico por votaci\'on. T\'ecnicas como \textit{stacking} o \textit{boosting}, que combinan clasificadores de forma m\'as elaborada, podr\'ian aprovechar mejor la complementariedad entre los distintos extractores y clasificadores evaluados.
+
+    \item \textbf{Modelo de \textit{transfer learning} \textit{zero-shot}.} Los resultados del \textit{fine-tuning} de EEGNet sugieren que es viable profundizar en esta direcci\'on para construir un modelo de transferencia \textit{zero-shot}, capaz de clasificar P300 sin necesidad de datos de calibraci\'on del nuevo sujeto. A diferencia de xDAWN, que requiere estimar los filtros espaciales a partir de datos del propio usuario, un modelo de aprendizaje profundo preentrenado a gran escala podr\'ia ofrecer un rendimiento aceptable desde la primera sesi\'on, reduciendo dr\'asticamente el tiempo de configuraci\'on del sistema BCI.
+
+    \item \textbf{Implementaci\'on \textit{online} y en tiempo real.} El presente trabajo se ha desarrollado en un entorno \textit{offline}. Un paso natural consiste en integrar el \textit{pipeline} en un sistema BCI en tiempo real, evaluando la latencia de cada extractor y su impacto en la tasa de transferencia de informaci\'on del sistema.
+
+    \item \textbf{Efecto del n\'umero de repeticiones.} Ser\'ia interesante estudiar c\'omo var\'ia el rendimiento de cada extractor en funci\'on del n\'umero de repeticiones o promedios disponibles, ya que en un escenario real el n\'umero de repeticiones afecta directamente a la velocidad de comunicaci\'on del usuario.
+
+    \item \textbf{T\'ecnicas de adaptaci\'on de dominio.} M\'as all\'a del \textit{fine-tuning} empleado en este trabajo, existen t\'ecnicas de adaptaci\'on de dominio (\textit{domain adaptation}) que podr\'ian mejorar la transferibilidad entre estudios sin requerir datos de calibraci\'on espec\'ificos para cada nuevo sujeto o entorno experimental.
+
+    \item \textbf{Evaluaci\'on con pacientes con discapacidad motora real m\'as all\'a de BigP3BCI.} Los datos de BigP3BCI provienen mayoritariamente de sujetos sanos. Validar los m\'etodos con pacientes que presentan discapacidades motoras reales (por ejemplo, ELA o s\'indrome de enclaustramiento) es imprescindible para confirmar la aplicabilidad cl\'inica de estos sistemas, ya que la calidad de la se\~nal EEG puede verse afectada por la condici\'on del paciente.
+\end{itemize}

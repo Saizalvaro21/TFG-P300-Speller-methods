@@ -1,0 +1,33 @@
+Vistos los resultados de la sección anterior, se motiva claramente hacer un ensemble.La estrategia de \emph{ensemble} implementada combina dos extractores de caracter\'isticas complementarios (xDAWN y EEGNet con \emph{fine-tuning} agresivo) mediante una selecci\'on basada en el rendimiento en validaci\'on cruzada: para cada sujeto se elige el extractor cuyo mejor clasificador obtuvo mayor AUC en CV.
+
+La Tabla~\ref{tab:ensemble_summary} presenta el resumen global del rendimiento. El \emph{ensemble} alcanza un AUC medio de 0,935, frente a 0,900 de xDAWN y 0,865 del \emph{fine-tuning} agresivo individualmente. Adem\'as, la desviaci\'on est\'andar del \emph{ensemble} (0,068) es considerablemente menor que la de los m\'etodos individuales (0,101 y 0,091 respectivamente), indicando una mayor consistencia.
+
+\begin{table}{tab:ensemble_summary}{Resumen global del rendimiento de cada m\'etodo: AUC medio y desviaci\'on est\'andar sobre $N=700$ combinaciones sujeto--tarea evaluadas en test.}
+\begin{tabular}{lcc}
+\toprule
+\textbf{M\'etodo} & \textbf{AUC medio} & \textbf{Desv. est.} \\
+\midrule
+\emph{Ensemble} (xDAWN + EEGNet agresivo) & \textbf{0,935} & \textbf{0,068} \\
+xDAWN                                     & 0,900          & 0,101 \\
+EEGNet agresivo                           & 0,865          & 0,091 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Figura~\ref{fig:ensemble_scatter} compara directamente el AUC del \emph{ensemble} con el del mejor extractor individual para cada sujeto. La pr\'actica totalidad de los puntos se sit\'uan sobre o por encima de la diagonal, lo que indica que el \emph{ensemble} nunca empeora el resultado y generalmente lo mejora. Las mayores ganancias se concentran en sujetos con rendimiento intermedio (AUC entre 0,75 y 0,90), donde la combinaci\'on de m\'etodos aporta informaci\'on complementaria.
+
+\begin{figure}{fig:ensemble_scatter}{Ensemble vs mejor extractor individual: cada punto representa un sujeto coloreado por estudio.}
+\includegraphics[width=0.65\textwidth]{img/ensemble_vs_best_individual_scatter.png}
+\end{figure}
+
+\FloatBarrier
+
+La Figura~\ref{fig:ensemble_study} desglosa los resultados por estudio, comparando los tres m\'etodos. El \emph{ensemble} supera a ambos extractores individuales en todos los estudios. Las mayores mejoras absolutas se producen en StudyH (donde xDAWN falla y EEGNet compensa) y en StudyC (donde ambos m\'etodos individuales obtienen un AUC bajo pero el \emph{ensemble} los combina eficazmente).
+
+\begin{figure}{fig:ensemble_study}{Rendimiento del ensemble frente a xDAWN y EEGNet agresivo, por estudio.}
+\includegraphics[width=\textwidth]{img/ensemble_vs_individual_per_study.png}
+\end{figure}
+
+En resumen, la estrategia de \emph{ensemble} aprovecha la complementariedad de xDAWN y EEGNet: xDAWN domina en estudios con paradigma \emph{checkerboard} est\'andar y se\~nal de buena calidad, mientras que EEGNet agresivo aporta ventaja en paradigmas at\'ipicos o con condiciones adversas. Al seleccionar el mejor m\'etodo por sujeto en funci\'on de la validaci\'on cruzada, el \emph{ensemble} obtiene mejoras consistentes sin requerir conocimiento previo del paradigma, lo que lo convierte en la configuraci\'on m\'as robusta del \emph{pipeline}.
+
+\FloatBarrier

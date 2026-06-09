@@ -1,0 +1,17 @@
+Dado que los 18 estudios del repositorio BigP3BCI presentan diferencias sustanciales en cuanto a frecuencia de muestreo, número de canales y formato de marcadores, es necesario aplicar un \textit{pipeline} de preprocesamiento que normalice todos los registros a un formato común. Este \textit{pipeline} se ha implementado íntegramente con la librería MNE-Python~\cite{gramfort2013} y consta de los siguientes pasos, aplicados de forma secuencial a cada registro:
+ 
+\begin{description}
+    \item[1.--] \textbf{Remuestreo a 256~Hz.} Todos los registros se remuestrean a una frecuencia común de 256~Hz. Esta frecuencia ofrece un buen compromiso entre la resolución temporal necesaria para capturar la morfología del P300 y el coste computacional de las etapas posteriores.
+
+    \item[2.--] \textbf{Filtrado paso banda (0.1--15~Hz).} Se aplica un filtro FIR (\textit{Finite Impulse Response}) paso banda entre 0.1~Hz y 15~Hz. El límite inferior elimina las derivas lentas de la línea base, mientras que el límite superior retiene la banda de frecuencias donde se concentra la mayor parte de la energía del componente P300, descartando al mismo tiempo el ruido muscular y otras fuentes de artefacto de alta frecuencia.
+
+    \item[3.--] \textbf{Selección de 16 canales comunes.} Se selecciona un subconjunto fijo de 16 electrodos presentes en la mayoría de los montajes: Fp1, Fp2, F3, Fz, F4, C3, Cz, C4, P3, Pz, P4, PO7, PO8, O1, Oz y O2. Estos canales cubren las regiones frontal, central, parietal y occipital del cuero cabelludo, proporcionando una representación espacial adecuada para la detección del P300. En los estudios cuyo montaje no incluye alguno de estos electrodos, la señal ausente se rellena con ceros (\textit{zero-filling}).
+
+    \item[4.--] \textbf{Segmentación en épocas.} Las señales continuas se segmentan en épocas alineadas con los marcadores de estímulo, abarcando un intervalo de $-0.1$~s a $+0.8$~s respecto al instante de presentación del estímulo.
+
+    \item[5.--] \textbf{Corrección de línea base.} Se calcula la media de la señal en el intervalo pre-estímulo ($-0.1$~s a $0$~s) y se sustrae de toda la época, eliminando posibles \textit{offsets} residuales.
+\end{description}
+ 
+Las épocas resultantes se almacenan en archivos comprimidos \texttt{.npz} de NumPy, junto con las etiquetas binarias (\textit{target}/\textit{non-target}) y metadatos del proceso. Este mecanismo de caché en disco evita tener que reprocesar los archivos EDF cada vez que se ejecuta un experimento, lo que ahorra un tiempo considerable dado el volumen de datos.
+ 
+La partición en conjuntos de entrenamiento y \textit{test} se realiza por sujeto, preservando el orden temporal de las épocas: las primeras sesiones se asignan a entrenamiento y las últimas a \textit{test}. De este modo se simula un escenario de uso realista en el que el sistema se calibra con los primeros datos del sujeto y se evalúa con los datos posteriores.

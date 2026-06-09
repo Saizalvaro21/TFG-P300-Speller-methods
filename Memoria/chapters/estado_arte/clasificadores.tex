@@ -1,0 +1,85 @@
+La última etapa de la cadena de procesamiento BCI es la clasificación: a partir de las
+características extraídas, el sistema debe decidir si la época corresponde a un estímulo
+objetivo (\textit{target}) o no objetivo (\textit{non-target}). En la literatura sobre
+P300 se han empleado clasificadores supervisados con propiedades muy distintas, cuya
+elección suele depender de la cantidad de datos disponibles y del tipo de características
+utilizadas.
+ 
+Un aspecto que conviene señalar es que, a pesar del auge de los modelos complejos en otras
+áreas del aprendizaje automático, los clasificadores lineales siguen siendo el estándar
+\textit{de facto} en BCI~\cite{lotte2018}. Esto se explica por las particularidades del
+dominio: los conjuntos de datos son pequeños (pocas decenas de épocas \textit{target} por
+sujeto), la dimensionalidad del espacio de características puede ser alta, y el
+desequilibrio entre clases es pronunciado. En estas condiciones, los modelos con pocos
+parámetros generalizan mejor y son menos propensos al sobreajuste, una ventaja que compensa
+con creces su menor flexibilidad teórica.
+ 
+El \textbf{Análisis Discriminante Lineal} (LDA) es, por este motivo, uno de los
+clasificadores más empleados en BCI~\cite{duda2001}. Asume que ambas clases siguen
+distribuciones gaussianas con la misma matriz de covarianza y busca la dirección que
+maximiza la separación entre las medias de las clases respecto a su dispersión interna.
+Esta formulación conduce a una frontera de decisión lineal que se puede calcular de forma
+cerrada, sin necesidad de optimización iterativa. En la práctica, LDA funciona
+sorprendentemente bien en P300 porque, tras un buen preprocesado y una extracción de
+características adecuada, la distribución de las clases se aproxima razonablemente a la
+hipótesis gaussiana. Además, su ausencia de hiperparámetros críticos lo convierte en un
+clasificador de referencia ideal para establecer líneas base experimentales.
+ 
+La \textbf{Regresión Logística} (LR) comparte con LDA la naturaleza lineal de su frontera
+de decisión, pero difiere en su planteamiento: en lugar de modelar las distribuciones de
+las clases, estima directamente la probabilidad de pertenencia a cada una mediante una
+función sigmoide. Esta diferencia tiene consecuencias prácticas relevantes. Por un lado,
+LR no necesita asumir normalidad en los datos, lo que la hace más robusta cuando las
+distribuciones reales se alejan de la hipótesis gaussiana. Por otro, su parámetro de
+regularización $C$ ofrece un control explícito del compromiso entre ajuste y complejidad
+del modelo, algo especialmente útil con conjuntos de datos pequeños. Las probabilidades
+calibradas que proporciona resultan además ventajosas cuando se desean combinar las salidas
+de varios clasificadores o establecer umbrales de decisión adaptados al desequilibrio
+entre clases.
+ 
+Más allá de los modelos lineales, las \textbf{Máquinas de Vectores Soporte} (SVM)
+constituyen una alternativa frecuente~\cite{cortes1995}. Su objetivo es encontrar el
+hiperplano que separa las dos clases con el mayor margen posible, y mediante funciones
+núcleo (\textit{kernel}) como la función de base radial (RBF) pueden construir fronteras
+de decisión no lineales. Esto les permite captar relaciones más complejas entre las
+características, aunque a costa de introducir hiperparámetros adicionales cuyo ajuste
+requiere datos suficientes.
+ 
+Por completitud, cabe mencionar otros clasificadores que aparecen con menor frecuencia en
+la literatura de P300. El clasificador \textbf{K-Vecinos Más Próximos} (KNN) asigna a cada
+muestra la clase mayoritaria entre sus $K$ vecinos más cercanos, pero su sensibilidad a la
+dimensionalidad y a la escala de las características limita su utilidad práctica en este
+dominio. Los \textbf{Árboles de Decisión} (DT), aunque muy interpretables, tienden a
+sobreajustarse con los volúmenes de datos habituales en BCI y rara vez se emplean como
+clasificadores individuales, siendo más comunes como componentes de métodos de \textit{ensemble}
+(\textit{Random Forest}, \textit{Gradient Boosting}).
+ 
+Para evaluar el rendimiento de los clasificadores en tareas de detección de P300, la
+métrica más utilizada es el \textbf{área bajo la curva ROC} (AUC), que mide la capacidad
+discriminativa del modelo de forma independiente al umbral de decisión y es robusta frente
+al desequilibrio entre clases característico de este paradigma~\cite{fawcett2006}. La
+curva ROC se construye barriendo todos los posibles umbrales de decisión sobre la
+puntuación del clasificador y representando, para cada uno de ellos, la tasa de
+verdaderos positivos frente a la tasa de falsos positivos. El AUC resume esa curva en
+un único número entre 0 y 1, de modo que puede interpretarse como la probabilidad de
+que, tomando al azar una época \textit{target} y una \textit{non-target}, el
+clasificador asigne una puntuación mayor a la \textit{target}. Al integrarse sobre
+todos los umbrales, el AUC mide la capacidad discriminativa intrínseca del modelo
+independientemente de dónde se fije el punto de operación, lo que evita favorecer
+configuraciones ajustadas \emph{a posteriori} a un umbral concreto. Un AUC de 1 indica
+discriminación perfecta y un AUC de 0.5 equivale a un clasificador aleatorio. Como
+métrica complementaria se emplea la \textit{balanced accuracy}, que pondera por igual
+ambas clases.
+
+Además, para evaluar el rendimiento práctico como sistema de comunicación, se
+utiliza la \textbf{Tasa de Transferencia de Información} (\textit{Information Transfer
+Rate}, ITR), que combina la precisión de clasificación con la velocidad de selección de
+caracteres y se expresa en bits por minuto~\cite{wolpaw2002}. A diferencia del AUC o la
+\textit{balanced accuracy}, que son puramente estadísticas y ciegas al tiempo, el ITR
+incorpora explícitamente la dimensión temporal del sistema: un clasificador muy
+preciso pero que necesita muchos segundos para emitir cada decisión puede resultar
+inferior, desde el punto de vista del usuario, a uno algo menos exacto pero mucho más
+rápido. Por ello el ITR es la métrica que mejor refleja la utilidad real de un BCI
+como canal de comunicación y la única que permite comparar de forma justa paradigmas
+con distinta longitud de secuencia o número de repeticiones.
+ 

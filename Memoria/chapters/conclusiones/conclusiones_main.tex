@@ -1,0 +1,15 @@
+A partir de los experimentos realizados sobre los 18 estudios independientes y aproximadamente 200 sujetos del conjunto de datos BigP3BCI, se extraen las siguientes conclusiones:
+
+\begin{itemize}
+    \item \textbf{xDAWN es el mejor extractor de caracter\'isticas.} El filtrado espacial xDAWN~\cite{rivet2009} se consolida como el m\'etodo m\'as efectivo para la detecci\'on de P300, con un AUC medio de 0,88 frente a 0,80 de las ventanas temporales de 64~muestras. Esta diferencia es estad\'isticamente significativa ($p < 0{,}001$) y presenta un tama\~no del efecto grande ($d$ de Cohen $= -1{,}26$), lo que confirma que la superioridad de xDAWN no se debe al azar sino a su capacidad para estimar filtros espaciales que maximizan la relaci\'on se\~nal-ruido de la respuesta evocada.
+
+    \item \textbf{EEGNet con \textit{transfer learning} obtiene resultados intermedios.} El modelo EEGNet preentrenado en imaginer\'ia motora y adaptado mediante \textit{fine-tuning} alcanza un AUC medio de aproximadamente 0,82, lo que demuestra que la adaptaci\'on entre paradigmas es viable. Sin embargo, no consigue igualar al filtrado espacial espec\'ifico de xDAWN. Esto sugiere que, aunque las representaciones aprendidas por la red son \'utiles y transferibles, los filtros espaciales dise\~nados espec\'ificamente para potenciales evocados siguen teniendo ventaja.
+
+    \item \textbf{LDA es el mejor clasificador.} El An\'alisis Discriminante Lineal obtiene un AUC medio de 0,862, siendo el clasificador m\'as robusto y consistente. La Regresi\'on Log\'istica queda como segunda opci\'on con un rendimiento estad\'isticamente indistinguible ($p = 0{,}136$). En cambio, SVM, KNN y \'Arboles de Decisi\'on son significativamente peores, lo cual es coherente con la literatura que recomienda clasificadores lineales para datos EEG de alta dimensionalidad~\cite{blankertz2011}.
+
+    \item \textbf{La clasificaci\'on \textit{ensemble} aporta mejoras marginales.} Combinar las predicciones de m\'ultiples clasificadores mediante votaci\'on o promediado de probabilidades ofrece mejoras peque\~nas sobre el mejor clasificador individual en la mayor\'ia de los estudios. Aunque el \textit{ensemble} nunca empeora sustancialmente el resultado, su ganancia adicional es limitada frente a usar directamente LDA.
+
+    \item \textbf{Validaci\'on externa robusta.} El \textit{pipeline} ha sido evaluado de forma sistem\'atica sobre 18~estudios independientes con diferentes configuraciones experimentales, equipos de registro y poblaciones de sujetos. La consistencia de los resultados a trav\'es de esta diversidad refuerza la validez externa de las conclusiones y la generalizabilidad del enfoque propuesto.
+
+    \item \textbf{El tipo de tarea afecta al rendimiento.} Se observan diferencias claras seg\'un las condiciones experimentales: los sistemas con electrodos h\'umedos obtienen resultados notablemente mejores que los de electrodos secos, y los paradigmas visuales tienden a superar a los auditivos. Estos factores deben tenerse en cuenta a la hora de seleccionar la configuraci\'on de un sistema BCI en la pr\'actica.
+\end{itemize}

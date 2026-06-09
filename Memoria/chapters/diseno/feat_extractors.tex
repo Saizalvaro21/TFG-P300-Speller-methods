@@ -1,0 +1,23 @@
+En este trabajo se han implementado tres métodos de extracción de características que representan enfoques con grados crecientes de complejidad: un extractor basado en ventanas temporales, un extractor basado en el filtrado espacial xDAWN y un extractor basado en \textit{embeddings} de la red neuronal EEGNet. Los tres métodos toman como entrada las épocas preprocesadas y generan vectores de características de dimensión fija que sirven de entrada a los clasificadores.
+ 
+\subsubsection{Extractor de 64 ventanas temporales}\label{subsubsec:ventanas}
+ 
+El método más sencillo de los tres consiste en segmentar cada época en ventanas temporales y calcular la amplitud media de la señal en cada ventana para cada canal. En concreto, la porción post-estímulo de cada época, que tiene una dimensión de 16 canales $\times$ $T$ muestras temporales, se divide en 64 ventanas temporales consecutivas y no solapadas. Para cada una de las 64 ventanas se computa el valor medio de la amplitud en cada uno de los 16 canales, lo que da lugar a un vector de características de $64 \times 16 = 1024$ dimensiones.
+ 
+Este enfoque captura tanto la información espacial (distribución de la actividad entre electrodos) como temporal (evolución de la amplitud a lo largo de la época) del potencial evocado. A pesar de su sencillez, resulta un \textit{baseline} competitivo, ya que el promediado dentro de cada ventana actúa como un suavizado que reduce el efecto del ruido.
+ 
+\subsubsection{Extractor basado en xDAWN}\label{subsubsec:xdawn}
+ 
+El segundo método utiliza el algoritmo xDAWN~\cite{rivet2009}, un filtro espacial diseñado específicamente para potenciales evocados. xDAWN aprende combinaciones lineales de los canales originales que maximizan la relación señal-ruido del componente de interés (en este caso, el P300) frente a la actividad de fondo.
+ 
+La implementación se basa en la clase \texttt{Xdawn} proporcionada por MNE-Python, configurada con $n_{\text{components}} = 5$ componentes espaciales. Los filtros se ajustan únicamente sobre los datos de entrenamiento de cada sujeto y, una vez calculados, se aplican tanto al conjunto de entrenamiento como al de \textit{test}. La señal filtrada, de 5 canales virtuales, se concatena a lo largo del eje temporal para formar el vector de características final.
+ 
+La ventaja principal de xDAWN respecto al extractor por ventanas es que los filtros espaciales se adaptan a los datos, proyectando la señal en un subespacio donde la componente P300 está maximizada. Esto es especialmente útil cuando el número de canales originales es elevado, ya que reduce la dimensionalidad al mismo tiempo que preserva la información discriminativa.
+ 
+\subsubsection{Extractor basado en EEGNet (\textit{embeddings})}\label{subsubsec:eegnet}
+ 
+El tercer método emplea la red neuronal convolucional EEGNet~\cite{lawhern2018} como extractor de características. En lugar de diseñar manualmente las características, se aprovechan las representaciones internas aprendidas por la red durante su entrenamiento.
+ 
+Se parte de un modelo EEGNet preentrenado sobre datos de imaginación motora del BCI Competition IV-2a (4 clases, 9 sujetos). Para extraer las características, se elimina la capa de clasificación final de la red y se alimentan las épocas preprocesadas a través de las capas convolucionales restantes. Las activaciones de la penúltima capa ---es decir, la salida justo antes del clasificador lineal--- se aplanan para obtener un vector de características que constituye el \textit{embedding} de cada época.
+ 
+En esta versión de referencia (\textit{baseline}), el modelo preentrenado se utiliza tal cual, sin ningún tipo de \textit{fine-tuning}. Los \textit{embeddings} obtenidos de este modo codifican patrones aprendidos del dominio de imaginación motora, que pueden no ser directamente óptimos para la detección de P300. La adaptación del modelo al dominio del P300 mediante \textit{fine-tuning} se describe en la sección siguiente.

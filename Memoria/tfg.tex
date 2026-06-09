@@ -1,0 +1,120 @@
+% arara: pdflatex: {shell: yes}
+% arara: makeglossaries
+% arara: makeindex: {style: tfgtfmthesisuam.ist }
+% arara: bibtex
+% arara: pdflatex: {shell: yes}
+% arara: pdflatex: {shell: yes}
+
+\documentclass[epsbased,copyright,final,printable,covers,extendedindex,firstnumbered,nonelo,tfg]{tfgtfmthesisuam}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{etoolbox}
+\usepackage{placeins}
+\usepackage{pdflscape}
+
+\makeatletter
+% Reduce paragraph spacing (CLS default 0.8\myem is too large)
+\def\@makechapterhead#1{%
+	\markboth{#1}{}%
+	\setlength{\parskip}{0\myex plus 0\myex minus 0\myex}%
+	\vspace*{10\p@}%
+	{\parindent \z@ \reset@font
+		\vspace*{-0.067\paperheight}%
+		\vbox to \chapterheight {%
+			\color{maincolor}%
+			{\numchapfont \begin{flushright} \chapvrule \hspace*{0.02\myex} \thechapter \end{flushright}}%
+			\vspace*{-2.4\myem}%
+			\begin{flushleft}%
+				\txtchapfont
+				#1%
+				\vspace*{-2\myem}%
+			\end{flushleft}%
+			\thickhrulefill
+			\vfill
+			}%
+		\par
+	}%
+	\parskip=0.3\myem
+}
+\def\@makeschapterhead#1{%
+	\markboth{#1}{}%
+	\setlength{\parskip}{1.1\myex plus 0\myex minus 0\myex}%
+	\vspace*{10\p@}%
+	{\parindent \z@ \reset@font
+		{\color{maincolor}
+		\vspace*{-3\myem} {\begin{flushleft}{\txtchapfont #1}\end{flushleft}}\vspace*{-2.2\myem}\thickhrulefill}%
+		\vspace*{4\myem}%
+		\par
+	}%
+	\parskip=0.3\myem
+	\setcounter{section}{\z@}%
+}
+\renewcommand\mysection{\@startsection{section}{1}{\z@}{-1.5\myem \@plus -.4\myem \@minus -.2\myem}{0.2\myem \@plus .1\myem \@minus .1\myem}{\color{maincolor}\txtsecfont\raggedright}}
+\renewcommand\mysubsection{\@startsection{subsection}{2}{\z@}{-1\myem \@plus -.3\myem \@minus -.1\myem}{0.15\myem \@plus .05\myem \@minus .05\myem}{\color{maincolor}\txtsubsecfont}}
+\renewcommand\mysubsubsection{\@startsection{subsubsection}{3}{\z@}{-0.8\myem \@plus -.2\myem \@minus -.08\myem}{0.1\myem \@plus .03\myem \@minus .03\myem}{\color{maincolor}\txtsubsubsecfont}}
+\setlength{\parskip}{0.3\myem}
+\makeatother
+
+\advisor{Daniel Ramos Castro}
+\levelin{Grado en Ingenier\'ia de Tecnolog\'ias y Servicios de Telecomunicaci\'on}
+\title{Comparaci\'on de M\'etodos de Extracci\'on de Caracter\'isticas para Detecci\'on de P300 en Interfaces Cerebro-Computador}
+\subtitle{}
+\author{\'Alvaro S\'aiz L\'opez}
+\privateaddress{C\textbackslash\ Francisco Tom\'as y Valiente N\textsuperscript{o} 11}
+\copyrightdate{Junio de 2026}
+
+\ackfile{inicio/agradecimientos}
+\resumenfile{inicio/resumen}
+
+\keywords{P300, Brain-Computer Interface, EEG, feature extraction, xDAWN, EEGNet, transfer learning, classification}
+\palabrasclave{P300, Interfaz Cerebro-Computador, EEG, extracci\'on de caracter\'isticas, xDAWN, EEGNet, aprendizaje por transferencia, clasificaci\'on}
+
+\coverdata
+{
+  Escuela Polit\'ecnica Superior \\
+  Universidad Aut\'onoma de Madrid \\
+  C\textbackslash\ Francisco Tom\'as y Valiente n\textsuperscript{o} 11
+}
+
+\bibliographyconfig{tfg}
+
+\graphicsdir{img}
+
+\begin{document}
+
+\chapter{Introducci\'on\label{CAP:INTRO}}
+  \section{Motivaci\'on\label{SEC:MOTIVACION}}{chapters/introduccion/motivacion}
+  \section{Objetivos\label{SEC:OBJETIVOS}}{chapters/introduccion/objetivos}
+
+\chapter{Estado del Arte\label{CAP:ESTADO}}{chapters/estado_arte/estado_arte}
+  \section{Interfaces Cerebro-Computador\label{SEC:BCI}}{chapters/estado_arte/bci}
+  \section{El potencial evocado P300\label{SEC:P300}}{chapters/estado_arte/p300}
+  \section{Preprocesamiento de se\~nales EEG\label{SEC:PREPROC}}{chapters/estado_arte/preprocesamiento}
+  \section{M\'etodos de extracci\'on de caracter\'isticas\label{SEC:EXTRACTORES}}{chapters/estado_arte/extractores}
+  \section{Transfer Learning en EEG\label{SEC:TL}}{chapters/estado_arte/transfer_learning}
+  \section{Clasificadores para BCI\label{SEC:CLASIFICADORES}}{chapters/estado_arte/clasificadores}
+
+\chapter{Dise\~no y Desarrollo\label{CAP:DISENO}}{chapters/diseno/diseno}
+  \section{Dataset BigP3BCI\label{SEC:DATASET}}{chapters/diseno/dataset}
+  \section{Pipeline de preprocesamiento\label{SEC:PIPELINE}}{chapters/diseno/pipeline}
+  \section{Extractores de caracter\'isticas\label{SEC:FEAT}}{chapters/diseno/feat_extractors}
+  \section{Fine-tuning de EEGNet\label{SEC:FINETUNING}}{chapters/diseno/finetuning}
+  \section{Entrenamiento y evaluaci\'on\label{SEC:ENTRENAMIENTO}}{chapters/diseno/clasificacion}
+
+\chapter{Resultados Experimentales\label{CAP:RESULTADOS}}{chapters/resultados/resultados}
+  \section{Configuraci\'on experimental\label{SEC:CONFIG}}{chapters/resultados/config_experimental}
+  \section{Comparaci\'on de extractores\label{SEC:COMPEXT}}{chapters/resultados/comp_extractores}
+  \section{Comparaci\'on de clasificadores\label{SEC:COMPCLF}}{chapters/resultados/comp_clasificadores}
+  \section{An\'alisis por tarea BCI\label{SEC:COMPTAREAS}}{chapters/resultados/comp_tareas}
+  \section{Resultados de fine-tuning\label{SEC:FTRESULTS}}{chapters/resultados/fine_tuning_results}
+  \section{Ensemble de clasificadores\label{SEC:ENSEMBLE}}{chapters/resultados/ensemble}
+
+\chapter{Conclusiones y Trabajo Futuro\label{CAP:CONCLUSIONES}}{chapters/conclusiones/conclusiones}
+  \section{Conclusiones\label{SEC:CONCLUSIONES}}{chapters/conclusiones/conclusiones_main}
+  \section{Trabajo futuro\label{SEC:FUTURO}}{chapters/conclusiones/trabajo_futuro}
+
+\end{document}

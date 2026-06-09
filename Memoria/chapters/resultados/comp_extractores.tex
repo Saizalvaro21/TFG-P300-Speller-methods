@@ -1,0 +1,57 @@
+La Figura~\ref{fig:extractor_auc} muestra el AUC medio en test para cada extractor de caracter\'isticas a lo largo de los 18~estudios. Se comparan siete m\'etodos: 64-window (l\'inea base temporal), EEGNet pre-entrenado, xDAWN, P3EEGNet (\emph{fine-tuning} global), EEGNet \emph{finetuned} por sujeto, EEGNet agresivo y el \emph{ensemble} que combina xDAWN con EEGNet agresivo. En lo que sigue, por \emph{EEGNet agresivo} se entiende una variante del \emph{fine-tuning} por sujeto que, partiendo del mismo modelo global P3EEGNet, reentrena la red con una tasa de aprendizaje sensiblemente mayor y un \emph{schedule} m\'as permisivo durante m\'as \emph{epochs}, permitiendo que los pesos de las capas se alejen m\'as del punto de partida para adaptarse a las particularidades de cada usuario. Es por tanto el mismo procedimiento de personalizaci\'on que EEGNet \emph{finetuned} por sujeto, pero con hiperpar\'ametros m\'as agresivos.
+
+La Tabla~\ref{tab:auc_extractores} resume los resultados num\'ericos. El \emph{ensemble} obtiene el mejor AUC en todos los estudios sin excepci\'on, con un valor medio de 0,917. Entre los m\'etodos individuales, xDAWN es el mejor (0,871), seguido del \emph{fine-tuning} agresivo por sujeto (0,839), P3EEGNet global (0,834), EEGNet pre-entrenado (0,813) y 64-window (0,801).
+
+\begin{landscape}
+\begin{figure}{fig:extractor_auc}{AUC medio en test por extractor de caracter\'isticas y estudio.}
+\includegraphics[width=\linewidth]{img/extractor_auc.png}
+\end{figure}
+\end{landscape}
+
+\begin{table}{tab:auc_extractores}{AUC medio en test por estudio y m\'etodo de extracci\'on.}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Estudio} & \textbf{64win} & \textbf{EEGNet} & \textbf{P3EEG} & \textbf{FT-Subj.} & \textbf{xDAWN} & \textbf{Ensemble} \\
+\midrule
+StudyA & 0,766 & 0,787 & 0,796 & 0,799 & 0,926 & \textbf{0,936} \\
+StudyB & 0,748 & 0,780 & 0,738 & 0,843 & 0,796 & \textbf{0,866} \\
+StudyC & 0,749 & 0,753 & 0,786 & 0,796 & 0,753 & \textbf{0,814} \\
+StudyD & 0,850 & 0,841 & 0,866 & 0,869 & 0,913 & \textbf{0,948} \\
+StudyE & 0,816 & 0,820 & 0,855 & 0,858 & 0,897 & \textbf{0,928} \\
+StudyF & 0,788 & 0,800 & 0,833 & 0,819 & 0,888 & \textbf{0,922} \\
+StudyG & 0,848 & 0,855 & 0,877 & 0,878 & 0,865 & \textbf{0,907} \\
+StudyH & 0,784 & 0,761 & 0,834 & 0,841 & 0,685 & \textbf{0,855} \\
+StudyI & 0,762 & 0,749 & 0,799 & 0,806 & 0,867 & \textbf{0,900} \\
+StudyJ & 0,783 & 0,797 & 0,798 & 0,805 & 0,853 & \textbf{0,914} \\
+StudyK & 0,791 & 0,717 & 0,812 & 0,807 & 0,909 & \textbf{0,938} \\
+StudyL & 0,764 & 0,793 & 0,804 & 0,806 & 0,878 & \textbf{0,899} \\
+StudyN & 0,749 & 0,767 & 0,761 & 0,711 & 0,893 & \textbf{0,897} \\
+StudyO & 0,846 & 0,881 & 0,883 & 0,887 & 0,932 & \textbf{0,949} \\
+StudyQ & 0,793 & 0,817 & 0,830 & 0,828 & 0,974 & \textbf{0,979} \\
+StudyR & 0,850 & 0,900 & 0,901 & 0,904 & 0,916 & \textbf{0,948} \\
+StudyS1 & 0,871 & 0,926 & 0,944 & 0,943 & 0,860 & \textbf{0,960} \\
+StudyS2 & 0,859 & 0,894 & 0,903 & 0,907 & 0,876 & \textbf{0,945} \\
+\midrule
+\textbf{Media} & 0,801 & 0,813 & 0,834 & 0,839 & 0,871 & \textbf{0,917} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Un caso particularmente ilustrativo es StudyH, donde xDAWN obtiene su peor resultado individual (0,685) mientras que las variantes de EEGNet con \emph{fine-tuning} alcanzan 0,834--0,841. El \emph{ensemble} compensa la debilidad de xDAWN en este estudio y logra 0,855. En el extremo opuesto, StudyS1 muestra que el \emph{fine-tuning} por sujeto (0,943) supera a xDAWN (0,860), confirmando que el \emph{transfer learning} aporta valor en ciertos paradigmas.
+
+La comparaci\'on estudio a estudio revela varios patrones que merecen una discusi\'on m\'as detenida. En primer lugar, no todas las tareas son igual de f\'aciles: estudios como StudyQ, StudyO o StudyR alcanzan AUC superiores a 0,90 con pr\'acticamente cualquier extractor, mientras que StudyC, StudyH o StudyB se quedan sistem\'aticamente por debajo de 0,85. Esta heterogeneidad se explica por la combinaci\'on de varios factores: la calidad de la se\~nal registrada (n\'umero de canales, impedancia, presencia de artefactos), el paradigma de estimulaci\'on empleado ---los \textit{checkerboard} cl\'asicos suelen dar mejor relaci\'on se\~nal-ruido que los \textit{random} o los auditivos---, el n\'umero de intensificaciones por car\'acter disponibles para promediar y, de forma muy relevante, las caracter\'isticas de la poblaci\'on: en StudyB los sujetos padecen ELA, lo que reduce la amplitud y aumenta la variabilidad del P300 con respecto a sujetos sanos.
+
+En segundo lugar, xDAWN y EEGNet agresivo resultan notablemente complementarios, y es precisamente esa complementariedad la que motiva el \emph{ensemble} descrito en la Secci\'on~\ref{SEC:ENSEMBLE}. xDAWN es un m\'etodo puramente espacial y dependiente del sujeto: optimiza expl\'icitamente la relaci\'on se\~nal-ruido del P300 promediado y, por tanto, rinde especialmente bien cuando la morfolog\'ia del componente es estable y el n\'umero de \'epocas \textit{target} es suficiente para estimar bien los filtros. En cambio, EEGNet con ajuste agresivo por sujeto aprende una representaci\'on \emph{end-to-end} a partir del modelo global P3EEGNet, de modo que puede explotar regularidades espacio-temporales no lineales e informaci\'on ya contenida en los pesos pre-entrenados sobre el resto de estudios; esto le permite salir adelante en condiciones en las que xDAWN se queda corto, por ejemplo cuando las \'epocas \textit{target} son escasas o el P300 aparece muy solapado con otros componentes. Dicho de otro modo, ambos extractores se equivocan en casos distintos: cuando xDAWN acierta con holgura, suele hacerlo tambi\'en EEGNet; pero los sujetos dif\'iciles para uno no son necesariamente los dif\'iciles para el otro, y es ah\'i donde el \emph{ensemble} recoge la ganancia.
+
+Por \'ultimo, llama la atenci\'on el comportamiento de EEGNet en los estudios con paradigma adaptativo. En la tarea AD el n\'umero de intensificaciones por car\'acter no es fijo, sino que el propio sistema lo ajusta en l\'inea en funci\'on de la confianza del clasificador y se detiene tan pronto como la decisi\'on es fiable. Esto deja a EEGNet en desventaja respecto a xDAWN por dos motivos: (i) reduce la cantidad de \'epocas \textit{target} disponibles por sujeto, precisamente el recurso cr\'itico para el \emph{fine-tuning} agresivo de una red neuronal; y (ii) introduce un sesgo de selecci\'on en los datos de entrenamiento, ya que los caracteres ``f\'aciles'' se cortan antes y dan lugar a bloques de \'epocas muy breves, mientras que los ``dif\'iciles'' acumulan muchas m\'as repeticiones. xDAWN, al basarse en estad\'isticos de segundo orden y en un n\'umero reducido de par\'ametros, es mucho m\'as robusto frente a este tipo de distribuci\'on desigual; EEGNet, con much\'isimos m\'as grados de libertad, sobreajusta ese sesgo y pierde rendimiento.
+
+\FloatBarrier
+
+La Figura~\ref{fig:extractor_vs_task} desglosa el rendimiento de cada extractor seg\'un la tarea BCI. Las cuatro tareas evaluadas ---CB (\emph{checkerboard}), RD (\emph{random}), RC (\emph{row-column}) y AD (\emph{adaptive})--- muestran un patr\'on consistente: el \emph{ensemble} domina en todas ellas, mientras que xDAWN mantiene su ventaja frente a las variantes de EEGNet individuales. La tarea CB obtiene los mejores resultados globales, seguida de RC, AD y RD.
+
+\begin{figure}{fig:extractor_vs_task}{Rendimiento de cada extractor seg\'un la tarea BCI.}
+\includegraphics[width=0.85\textwidth]{img/extractor_vs_task.png}
+\end{figure}
+
+\FloatBarrier

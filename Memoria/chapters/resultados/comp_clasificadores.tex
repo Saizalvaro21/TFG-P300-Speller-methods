@@ -1,0 +1,50 @@
+La Figura~\ref{fig:classifier_heatmap} presenta un mapa de calor con el AUC medio en validaci\'on cruzada de cada clasificador por estudio. Se observa que LDA y LR dominan en pr\'acticamente todos los estudios, con valores de AUC superiores a 0,80 en la mayor\'ia de casos. DT y KNN quedan significativamente por debajo, con valores frecuentemente inferiores a 0,70.
+
+\begin{figure}{fig:classifier_heatmap}{Mapa de calor del AUC por clasificador y estudio.}
+\includegraphics[width=0.6\textwidth]{img/classifier_auc_heatmap.png}
+\end{figure}
+
+La Tabla~\ref{tab:auc_clasificadores} resume las estad\'isticas de AUC en validaci\'on cruzada. LDA obtiene el mejor rendimiento medio (0,862), seguido de LR (0,846). La diferencia entre ambos no es estad\'isticamente significativa ($p = 0{,}136$).
+
+\FloatBarrier
+
+\begin{table}{tab:auc_clasificadores}{Estad\'isticas del AUC en validaci\'on cruzada por clasificador en agregado para todos los estudios.}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Clasificador} & \textbf{Media} & \textbf{Desv. est.} & \textbf{M\'in.} & \textbf{M\'ax.} \\
+\midrule
+LDA & \textbf{0,862} & 0,124 & 0,617 & 1,000 \\
+LR  & 0,846 & 0,138 & 0,589 & 1,000 \\
+SVC & 0,811 & 0,150 & 0,604 & 0,996 \\
+DT  & 0,697 & 0,140 & 0,510 & 0,941 \\
+KNN & 0,658 & 0,150 & 0,512 & 0,950 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Figura~\ref{fig:classifier_wins} muestra el n\'umero de veces que cada clasificador resulta seleccionado como el mejor para cada combinaci\'on sujeto-tarea-extractor. LDA acumula la mayor\'ia de victorias en casi todos los estudios, seguido de LR. SVC aparece de forma ocasional, mientras que DT y KNN casi nunca ganan. La consistencia de este patr\'on a lo largo de los 18~estudios confirma la robustez de los clasificadores lineales para este tipo de datos.
+
+\begin{figure}{fig:classifier_wins}{N\'umero de victorias por clasificador y estudio.}
+\includegraphics[width=0.85\textwidth]{img/classifier_wins.png}
+\end{figure}
+
+\FloatBarrier
+\newpage
+
+Las Figuras~\ref{fig:clf_vs_ext} y~\ref{fig:clf_vs_ext_avg} muestran la interacci\'on entre clasificador y extractor de caracter\'isticas a trav\'es de la tasa de victorias y el AUC medio respectivamente. LDA concentra entre el 36\,\% y el 64\,\% de las victorias seg\'un el extractor, mientras que LR acumula gran parte del resto. La combinaci\'on xDAWN\,+\,LDA produce los mejores resultados absolutos.
+
+\begin{figure}{fig:clf_vs_ext}{Interacci\'on entre clasificador y extractor: tasa de victorias.}
+\includegraphics[width=0.75\textwidth]{img/classifier_vs_extractor_win.png}
+\end{figure}
+
+\begin{figure}{fig:clf_vs_ext_avg}{Interacci\'on entre clasificador y extractor: AUC medio.}
+\includegraphics[width=0.75\textwidth]{img/classifier_vs_extractor_avg.png}
+\end{figure}
+
+Un resultado llamativo es que los \'unicos clasificadores no lineales evaluados, KNN y DT, no consiguen mejorar a los lineales ni siquiera cuando reciben las representaciones m\'as complejas de EEGNet. Este comportamiento no debe interpretarse como evidencia de que el problema sea \emph{intr\'insecamente} lineal, sino como una combinaci\'on de dos factores. Por un lado, KNN y DT son modelos no param\'etricos y altamente flexibles, con una conocida tendencia al sobreajuste cuando el n\'umero de \'epocas \textit{target} por sujeto es limitado, como ocurre en la mayor\'ia de estudios de BigP3BCI; en esas condiciones sus fronteras de decisi\'on se ajustan al ruido del conjunto de entrenamiento y generalizan peor que un modelo con menos grados de libertad como LDA o LR. Por otro lado, los resultados obtenidos muestran que las representaciones producidas por xDAWN y EEGNet permiten explotar una clara separabilidad lineal entre clases \textit{target} y \textit{non-target}, de modo que clasificadores con capacidad justa son suficientes para aprovecharla sin pagar el coste de una mayor varianza.
+
+Conviene matizar, no obstante, que este resultado no cierra la puerta a m\'etodos no lineales m\'as robustos. Existen alternativas ampliamente utilizadas en la literatura de aprendizaje autom\'atico, como los \textit{Random Forests} o los \textit{ensembles} de \'arboles con \textit{gradient boosting} (p.\,ej. XGBoost), que regularizan de forma expl\'icita la complejidad del modelo y suelen comportarse notablemente mejor que un DT aislado en problemas con pocas muestras y desequilibrio entre clases. Su evaluaci\'on queda fuera del alcance de este trabajo, pero constituye una l\'inea natural de extensi\'on para confirmar hasta qu\'e punto la ventaja de los clasificadores lineales en BCI-P300 proviene realmente de la geometr\'ia del problema o, en cambio, de las limitaciones concretas de los no lineales que aqu\'i se han probado.
+
+
+\FloatBarrier
+

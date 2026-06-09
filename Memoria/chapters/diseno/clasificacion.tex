@@ -1,0 +1,46 @@
+Una vez obtenidos los vectores de características con cualquiera de los tres extractores descritos, se procede a entrenar clasificadores supervisados para la detección binaria del P300. Todos los clasificadores se han implementado con la librería scikit-learn~\cite{pedregosa2011}, siguiendo un protocolo común de normalización, búsqueda de hiperparámetros, optimización del umbral y evaluación.
+ 
+\subsubsection{Clasificadores evaluados}\label{subsubsec:clasificadores}
+ 
+Se han evaluado cinco clasificadores clásicos del aprendizaje automático, seleccionados por cubrir distintos tipos de frontera de decisión y por su uso frecuente en la literatura de BCI:
+ 
+\begin{description}
+    \item[$\bullet$ \textbf{Análisis discriminante lineal (LDA):}] proyecta los datos sobre la dirección que maximiza la separación entre clases. No requiere búsqueda de hiperparámetros.
+    \item[$\bullet$ \textbf{Regresión logística (LR):}] modelo lineal que estima la probabilidad de cada clase mediante una función sigmoide. Se optimiza el parámetro de regularización $C$.
+    \item[$\bullet$ \textbf{Máquina de vectores de soporte (SVM):}] clasificador basado en la maximización del margen, con \textit{kernel} RBF. Se optimizan $C$ y el coeficiente $\gamma$ del \textit{kernel}.
+    \item[$\bullet$ \textbf{K vecinos más cercanos (KNN):}] clasificador no paramétrico basado en distancia. Se busca el número óptimo de vecinos $k$.
+    \item[$\bullet$ \textbf{Árbol de decisión (DT):}] modelo basado en particiones recursivas del espacio de características. Se optimiza la profundidad máxima del árbol.
+\end{description}
+ 
+\subsubsection{Protocolo de entrenamiento}\label{subsubsec:protocolo}
+ 
+Antes del entrenamiento, las características se normalizan mediante \texttt{StandardScaler}, que centra cada variable a media cero y la escala a varianza unitaria. La normalización se ajusta únicamente sobre los datos de entrenamiento y se aplica después de forma consistente al conjunto de \textit{test}, evitando así fugas de información (\textit{data leakage}).
+ 
+La búsqueda de hiperparámetros se realiza mediante \texttt{GridSearchCV} con validación cruzada estratificada de 5 particiones (\textit{5-fold StratifiedKFold}). Los espacios de búsqueda son: \newline $C \in \{10^{-3}, 10^{-2}, 10^{-1}, 1, 10, 10^{2}\}$ para LR; $C \in \{10^{-2}, 10^{-1}, 1, 10\}$ y $\gamma \in \{\text{scale}, \text{auto}\}$ para SVM; $k \in \{3, 5, 9\}$ para KNN; y $\text{max\_depth} \in \{3, 5, 9\}$ para DT. 
+
+Todos los clasificadores que lo permiten se configuran con \texttt{class\_weight="balanced"} para compensar el desbalance entre las clases \textit{target} y \textit{non-target}.
+ 
+\subsubsection{Optimización del umbral de decisión}\label{subsubsec:umbral}
+ 
+Una vez entrenado el clasificador con los mejores hiperparámetros, se optimiza el umbral de decisión. En lugar de utilizar el umbral por defecto de 0.5 sobre las probabilidades predichas, se determina el umbral óptimo mediante el índice $J$ de Youden~\cite{youden1950}:
+ 
+\begin{equation}
+\text{J} = \text{Sensibilidad} + \text{Especificidad} - 1 = \text{TPR} - \text{FPR}
+\end{equation}
+ 
+\noindent El umbral que maximiza $J$ sobre la curva ROC del conjunto de entrenamiento se selecciona como umbral de operación para la evaluación sobre \textit{test}. Esta optimización es especialmente importante en presencia de desbalance de clases, donde el umbral por defecto tiende a favorecer a la clase mayoritaria (\textit{non-target}), penalizando la detección de los estímulos objetivo.
+ 
+\subsubsection{Métricas de evaluación}\label{subsubsec:metricas}
+ 
+El rendimiento de cada combinación extractor-clasificador se evalúa mediante el \textbf{área bajo la curva ROC} (AUC), que mide la capacidad discriminativa del clasificador de forma independiente del umbral de decisión. Un valor de 1.0 indica clasificación perfecta y 0.5 corresponde a un clasificador aleatorio. La elección de AUC como métrica principal se justifica por su robustez frente al desequilibrio entre clases característico del paradigma P300~\cite{fawcett2006}.
+ 
+Adicionalmente, se calcula la \textbf{tasa de transferencia de información} (\textit{Information Transfer Rate}, ITR), una métrica específica del ámbito BCI que cuantifica la velocidad de comunicación efectiva del sistema en bits por minuto. La ITR se obtiene mediante la fórmula de Wolpaw~\cite{wolpaw2002}:
+ 
+\begin{equation}
+\text{ITR} = \frac{1}{T} \left[ \log_2 N + P \log_2 P + (1 - P) \log_2 \frac{1 - P}{N - 1} \right]
+\end{equation}
+ 
+\noindent donde $N$ es el número de símbolos posibles del \textit{speller}, $P$ es la precisión de clasificación y $T$ es el tiempo requerido para seleccionar un símbolo. Esta métrica resulta especialmente relevante para valorar la utilidad práctica de un sistema BCI, ya que integra tanto la precisión como la velocidad de operación.
+ 
+También se ha evaluado un clasificador de tipo \textit{ensemble} (\textit{voting classifier}) que combina los tres mejores clasificadores individuales para cada extractor de características, promediando sus predicciones. Este enfoque puede mejorar la robustez de las predicciones al reducir la varianza de un clasificador individual.
+ 

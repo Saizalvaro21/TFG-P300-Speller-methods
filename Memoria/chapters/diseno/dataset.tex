@@ -1,0 +1,37 @@
+Para la realización de este trabajo se ha utilizado el conjunto de datos BigP3BCI, disponible de forma pública a través de PhysioNet~\cite{sosulski2021, goldberger2000}. Se trata de uno de los repositorios más completos que existen actualmente para la evaluación de sistemas BCI basados en el potencial evocado P300, y ha sido empleado como \textit{benchmark} en varios trabajos recientes de la literatura.
+
+BigP3BCI agrupa un total de 18 estudios independientes, etiquetados desde StudyA hasta StudyS2, que en conjunto suman aproximadamente 200 sujetos. Cada estudio fue realizado por un grupo de investigación diferente, con su propio equipo de adquisición, número de electrodos y frecuencia de muestreo, lo que introduce una variabilidad considerable entre estudios. Los registros se distribuyen en formato EDF (\textit{European Data Format}), incluyendo las señales EEG multicanal y un canal de marcadores de eventos que codifica los instantes de estimulación.
+
+Una de las características más interesantes de esta colección es la diversidad de paradigmas experimentales que contiene. La variante más común es el paradigma \textit{checkerboard} (CB), en el que subconjuntos de celdas de una matriz parpadean siguiendo un patrón de tablero de ajedrez. También están presentes variantes como \textit{row-column} (RC), en la que filas y columnas completas se iluminan de forma secuencial; \textit{random direction} (RD), que agrupa celdas por regiones aleatorias; \textit{auditory} (AD), basada en estímulos sonoros; y \textit{superimposed} (SUP), donde los estímulos se superponen sobre los caracteres. Otros estudios emplean paradigmas basados en imágenes (caras, casas, herramientas) o variantes con modificaciones del estímulo visual como cambios de color o transiciones de gris a blanco.
+
+El número de canales EEG también varía notablemente entre estudios: algunos emplean montajes de 16 electrodos mientras que otros disponen de 31 o incluso 64, lo que hace necesario un paso de normalización de canales durante el preprocesamiento. La Tabla~\ref{tab:estudios} resume las características principales de cada estudio.
+
+\begin{table}{tab:estudios}{Resumen de los 18 estudios del repositorio BigP3BCI. Se indica el n\'umero de sujetos y las variantes de tarea BCI disponibles en cada uno. (CB - Checkboard; RC - Row-Column; RD - Random; AD - Adaptative; Col - Color)}
+\small
+\begin{tabular}{l c l}
+\toprule
+\textbf{Estudio} & \textbf{Sujetos} & \textbf{Tarea(s)} \\
+\midrule
+StudyA  & 48 & CB, RC, RD \\
+StudyB  & 30 & CB \\
+StudyC  & 15 & CB \\
+StudyD  & 17 & RC \\
+StudyE  &  8 & CB \\
+StudyF  & 10 & CB \\
+StudyG  & 20 & CB \\
+StudyH  & 16 & CB \\
+StudyI  & 22 & CB \\
+StudyJ  &  9 & PB, RC \\
+StudyK  & 12 & AD, CB \\
+StudyL  & 33 & CB, CBCol, RC \\
+StudyN  & 12 & Dry, Wet \\
+StudyO  & 40 & CBP, SUP \\
+StudyQ  & 36 & 3 variantes color \\
+StudyR  & 54 & 4 variantes \\
+StudyS1 & 24 & Face, House \\
+StudyS2 & 24 & House, Tool \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Esta diversidad hace que BigP3BCI constituya un escenario de evaluación realista y exigente. Un método que funcione bien a través de los 18 estudios debe ser capaz de generalizar frente a diferencias en el equipamiento de adquisición, el paradigma de estimulación y las características individuales de los sujetos. Por este motivo, el conjunto resulta especialmente adecuado para comparar distintas estrategias de extracción de características, que es el objetivo central de este trabajo.

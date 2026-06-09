@@ -1,0 +1,23 @@
+Los experimentos se han ejecutado en un equipo con procesador de 4 n\'ucleos, 16\,GB de RAM y una GPU NVIDIA GTX 1070Ti con 8\,GB de VRAM. El software utilizado es Python~3.10 con MNE-Python~1.6 \cite{gramfort2013} para preprocesamiento, PyTorch~2.1 \cite{paszke2019} para EEGNet y scikit-learn~1.4 \cite{pedregosa2011} para los clasificadores.
+
+La Tabla~\ref{tab:tiempos} muestra los tiempos aproximados de cada etapa del \emph{pipeline} para los 18~estudios completos.
+
+\begin{table}{tab:tiempos}{Tiempos de ejecuci\'on aproximados por etapa del pipeline.}
+\begin{tabular}{lc}
+\toprule
+\textbf{Etapa} & \textbf{Tiempo aprox.} \\
+\midrule
+Preprocesamiento y cach\'e de \'epocas & $\sim$17\,h \\
+Extracci\'on 64-window & $\sim$5\,h \\
+Extracci\'on xDAWN & $\sim$15\,h \\
+Extracci\'on EEGNet (pre-entrenado) & $\sim$7\,h \\
+Fine-tuning global & $\sim$29\,h \\
+Fine-tuning por sujeto & $\sim$16\,h \\
+Entrenamiento de clasificadores (todas las versiones de cada extractor) & $\sim$46\,h \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El tiempo total de ejecuci\'on es de aproximadamente 135~horas o unos 5 d\'ias y medio de entrenamiento para el \emph{pipeline} completo, aunque gran parte del proceso se puede paralelizar entre estudios y extractores.
+
+\FloatBarrier

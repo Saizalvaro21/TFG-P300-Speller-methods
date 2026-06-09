@@ -1,0 +1,23 @@
+La extracción de características es la etapa del \textit{pipeline} BCI en la que se transforma la señal EEG preprocesada en una representación numérica compacta que el clasificador pueda utilizar. De la calidad de estas características depende en gran medida el rendimiento del sistema, y en la literatura sobre P300 coexisten enfoques con filosofías muy distintas.
+ 
+\subsection{Características temporales por ventanas}
+ 
+El método más directo consiste en dividir la época EEG en ventanas temporales y calcular la amplitud media en cada una de ellas para cada canal~\cite{krusienski2006}. La idea es que el P300 se manifiesta como una modulación de la amplitud en un rango temporal concreto (aproximadamente 250--500~ms post-estímulo), y esta información puede capturarse mediante la segmentación temporal. El vector de características resultante tiene dimensión $C \times W$, donde $C$ es el número de canales y $W$ el número de ventanas.
+ 
+Las ventajas de este enfoque son su sencillez, su rapidez computacional y su interpretabilidad, ya que cada componente del vector tiene un significado físico claro (canal + intervalo temporal). Como contrapartida, no tiene en cuenta las correlaciones espaciales entre canales y el número de ventanas es un hiperparámetro que debe ajustarse.
+ 
+\subsection{Filtros espaciales xDAWN}
+ 
+El algoritmo xDAWN~\cite{rivet2009} aborda el problema desde una perspectiva espacial: en lugar de trabajar con cada canal por separado, aprende combinaciones lineales de los canales (filtros espaciales) que maximizan la relación entre la energía de la señal evocada y la energía total de la señal. Dicho de otro modo, busca las proyecciones que hacen que el P300 resalte lo máximo posible sobre el ruido de fondo.
+ 
+Matemáticamente, esto se formula como un problema de descomposición en valores propios generalizada (\textit{Generalized Eigenvalue Decomposition}, GEVD). Los filtros óptimos son los vectores propios asociados a los mayores valores propios, y típicamente se seleccionan los primeros $K$ filtros para proyectar la señal, reduciendo la dimensionalidad de $C$ canales originales a $K$ componentes espaciales optimizadas para la detección del P300~\cite{rivet2009}.
+ 
+La ventaja principal de xDAWN frente al método de ventanas es que explota la estructura espacial de la señal, combinando la información de múltiples canales de forma óptima. La reducción de dimensionalidad también contribuye a mitigar el sobreajuste. Por otro lado, los filtros aprendidos son específicos de los datos de entrenamiento, lo que puede limitar su generalización a nuevos sujetos --- una limitación relevante en contextos de \textit{transfer learning} (Sección~\ref{SEC:TL}).
+ 
+\subsection{EEGNet}
+ 
+EEGNet~\cite{lawhern2018} es una red neuronal convolucional compacta diseñada específicamente para trabajar con señales EEG. A diferencia de los dos métodos anteriores, EEGNet aprende las características directamente a partir de los datos (\textit{end-to-end learning}).
+ 
+La arquitectura se estructura en tres bloques convolucionales. El primero aplica una convolución temporal que actúa como un banco de filtros paso banda, aprendiendo a resaltar las frecuencias más relevantes. El segundo es una convolución en profundidad (\textit{depthwise convolution}) sobre el eje espacial (canales), que aprende filtros espaciales de forma análoga a xDAWN. El tercero emplea una convolución separable (\textit{separable convolution}) que combina la información temporal y espacial. Cada bloque incluye normalización por lotes, activaciones ELU (\textit{Exponential Linear Unit}) y \textit{dropout} para regularización.
+ 
+Además de su uso como clasificador completo, EEGNet puede emplearse como extractor de características eliminando su capa de clasificación final y utilizando las activaciones de la penúltima capa como representación de la época. Esto permite combinar la capacidad de aprendizaje de representaciones de las redes profundas con la eficiencia de clasificadores convencionales~\cite{lawhern2018}.
